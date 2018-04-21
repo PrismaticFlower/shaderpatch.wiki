@@ -1,6 +1,13 @@
 # Contents
 * [Intro](#intro)
-* Texture Config Files
+* [Texture Config Files](#texture-config-files)
+   * [Type](#type)
+   * [Uncompressed](#uncompressed)
+   * [sRGB](#srgb)
+   * [PremultiplyAlpha](#premultiplyalpha)
+   * [WrapMode](#wrapmode)
+   * [Filter](#filter)
+   * [CompressionFormat](#compressionformat)
 
 ## Intro
 When using custom materials Shader Patch has no way identifying normal textures used by the game. This is problematic if we want to pass more than just a detail texture to a shader. Furthermore the tool for baking textures for use by the game is severely dated; having support for support for only basic TGA images and block compression that produces obvious visual artifacts.
@@ -90,6 +97,6 @@ The compression format to use. Below is an overview of each one supported and wh
 | BC1 | RGB (with 1-bit alpha) |  0.5 bytes/px | colour maps for opaque objects, colour maps for hard edged objects |
 | BC3 | RGBA | 1 byte/px | colour maps for transparent objects |
 | BC4 | Greyscale | 0.5 byte/px | greyscale maps, ao map, height map, etc |
-| ATI2 | RG | 1.0 byte/px | normal map, metallic-roughness map |
+| ATI2 | RG | 1 byte/px | normal map, metallic-roughness map |
 
 In general just referencing the above table should be all you need to do to get great results when writing your texture config files.
