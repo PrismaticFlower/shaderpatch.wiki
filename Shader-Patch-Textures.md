@@ -1,5 +1,5 @@
 # Contents
-* [Intro](#Intro)
+* [Intro](#intro)
 * Texture Config Files
 
 ## Intro
