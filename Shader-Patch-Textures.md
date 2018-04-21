@@ -100,3 +100,23 @@ The compression format to use. Below is an overview of each one supported and wh
 | ATI2 | RG | 1 byte/px | normal map, metallic-roughness map |
 
 In general just referencing the above table should be all you need to do to get great results when writing your texture config files.
+
+## Munger
+In general you shouldn't have to worry about the actual tool itself and can instead focus on the config files. But if you find yourself in the need of writing a script to call it or feel the urge to invoke it directly this section contains documentation on `sp_texture_munge.exe`'s command arguments.
+
+| Option | Usage | Brief|
+| ------ | ----- | ----------- | 
+| -?, -h, --help | | Display the list of arguments. |
+| --outputdir, -o | \<output directory\>  | Path to place munged files in. |
+| --sourcedir, -s | \<source directory\>  | Path to search for input texture files. |
+| --inputfilter, -f | \<input filter\>  | Regular Expression (EMCA Script syntax) Filter to test files in the source directory against. |
+
+Below is a slightly more detailed description of each argument and it's effect.
+#### outputdir
+The target directory that all processed textures will be placed in. If the directory doesn't exist the tool will attempt to create it, if it fails the tool exits displaying an error.
+
+#### sourcedir
+The source directory to search for input files in. The search is recursive. If a freestanding config file is found, that is a file that passes the input filter but lacks an accompanying image file the tool will display an error.
+
+#### inputfilter
+A regular expression used as a filter for input files. It uses EMCA Script syntax. A test for matches will done against the path of each found file in the source directory, if one match is found the file is considered a YAML texture config. This argument is completely optional and has the default value of `.+\.tex`.
