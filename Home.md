@@ -9,4 +9,5 @@ Welcome to the swbfii-shaderpatch wiki!
 * [Integrating Tools](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Integrating-Tools)
 * [Shader Patch Materials](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Materials)
 * [Shader Patch Textures](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Textures)
+* [Shader Patch Supplied Rendertypes](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Supplied-Rendertypes)
 
