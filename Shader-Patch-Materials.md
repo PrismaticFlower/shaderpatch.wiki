@@ -19,7 +19,7 @@ The modder experience for using custom materials was design to (hopefully) be si
 * Materials use special YAML config files to know how to munge a material, this lets modders add completely custom rendertypes unique to their mod should they wish.
 
 ## Material Config Files
-A lot of the meaning of properties in config files is ascribed by the selected rendertype. So a config file for one rendertype may have completely different properties to that of another, aside from the builtin properties that is. (More on that after we look at the config.)
+Material config files are YAML files with the extension `.mtrl`. A lot of the meaning of properties in config files is ascribed by the selected rendertype. So a config file for one rendertype may have completely different properties to that of another, aside from the builtin properties that is. (More on that after we look at the config.)
 
 ```yaml
 RenderType: "pbr" 
@@ -74,3 +74,27 @@ Mark the model as statically lit, causing it to stop receiving lighting from lig
 ### Textures
 This section names the textures used by the material. The exact name of the keys in this section vary per rendertype. The textures referenced here will be referenced in the resulting REQ file of the material.
 
+## Munger
+In general you shouldn't have to worry about the actual tool itself and can instead focus on the material files. But if you find yourself in the need of writing a script to call it or feel the urge to invoke it directly this section contains documentation on `material_munge.exe`'s command arguments.
+
+| Option | Usage | Brief|
+| ------ | ----- | ----------- | 
+| -?, -h, --help | | Display the list of arguments. |
+| --outputdir, -o | \<output directory\>  | Path to place munged files in. |
+| --sourcedir, -s | \<source directory\>  | Path to search for input .mtrl files. |
+| --mungedsourcedir, -m | \<munged source directory\>  | Path to search for input munged files. |
+| --descdir, -d | \<description directory\>  | Add a path to search for descriptions of rendertypes. |
+
+Below is a slightly more detailed description of each argument and it's effect.
+
+#### outputdir
+The target directory that all munged materials will be placed in. Edited models will also be placed in this directory. If the directory doesn't exist the tool will attempt to create it, if it fails the tool exits displaying an error.
+
+#### sourcedir
+The source directory to search for `.mtrl` files in to munge. The search is recursive.
+
+#### mungedsourcedir
+The source directory to search for munged models to apply materials to in. A material is applied to a model when it references a texture with the same name as a material. The munged models will have various material flags stripped from to make them always be drawn in a single pass, as required by Shader Patch's material system.
+
+#### descdir
+Adds a path to the list of directories to look for rendertype descriptions in. (Multiple directories can be added by using this argument multiple times.) The extension for description files is simply `.yml`. The format of descriptions is not formally documented yet, but it is not complicated and you should be able to work it out by looking at the ones shipped with Shader Patch.
