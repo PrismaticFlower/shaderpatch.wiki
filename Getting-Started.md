@@ -1,6 +1,15 @@
 ## Getting Started with Custom Materials
 Shader Patch's material system has been designed to hopefully be simple and easy to use. This guide should give you all the information you need to hit the ground running with it.
 
+### How It Works
+Shader Patch doesn't actually do any edits to the games code, it uses metadata from shaders to work out when to do things and what is happening. The materials system is much the same. Shader Patch includes tools that will munge a material into a special texture, this texture isn't a texture at all and is instead all the information Shader Patch needs to override shaders.
+
+When the game tells Direct3D to bind the texture SP recognizes this and intercepts it, changing the render state to that what the material wants. Then when the game unbinds the texture it puts everything back to normal.
+
+Now this leads to a very important piece of information. Materials are applied by having a name matching that of a texture a model references. 
+
+So if we have a model section with a diffuse texture "amazing_bricks" and we wanted to apply a custom material to this model section we would name our material also "amazing_bricks". Make sense? If not at the end there are some example files you can download.
+
 ### Install Shader Patch
 You won't get very far without it,  grab the newest version from [here](https://github.com/SleepKiller/swbfii-shaderpatch/releases).
 
