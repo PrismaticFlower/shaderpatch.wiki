@@ -1,0 +1,76 @@
+# Contents
+* [Intro](#intro)
+* [Material Config Files](#material-config-files)
+   * [RenderType](#rendertype)
+   * [Material](#material)
+   * [Flags.Transparent](#flagstransparent)
+   * [Flags.HardEdged](#flagshardedged)
+   * [Flags.DoubleSided](#flagsdoubleSided)
+   * [Flags.StaticallyLit](#flagsstaticallylit)
+
+
+## Intro
+The modder experience for using custom materials was design to (hopefully) be simple, easy and painless. The following describe the features provided,
+
+* Materials are defined using YAML.
+* Materials are easily used, there is no need to edit .msh files to use a material with them.
+* Materials can be applied to cloth without taking any special action.
+* Using materials doesn't lock your mod into only working with Shader Patch. The material munger copies and edits munged models. This makes it trivial to munge for both the normal game and with Shader Patch. The default integration instructions go into more detail.
+* Materials use special YAML config files to know how to munge a material, this lets modders add completely custom rendertypes unique to their mod should they wish.
+
+## Material Config Files
+A lot of the meaning of properties in config files is ascribed by the selected rendertype. So a config file for one rendertype may have completely different properties to that of another, aside from the builtin properties that is. (More on that after we look at the config.)
+
+```yaml
+RenderType: "pbr" 
+
+Material:
+   BaseColor:  [1.0, 1.0, 1.0]
+   
+   Metallicness: 0.0
+   Roughness: 1.0
+   
+   AOStrength: 1.0
+   EmissiveStrength: 1.0
+
+Flags:
+   Transparent: no
+   HardEdged: no
+   DoubleSided: no
+   StaticallyLit: no   
+
+Textures:
+   AlbedoMap: "tile4b_basecolor"   
+   NormalMap: "tile4b_normal-dx"  
+   MetallicRoughnessMap:  "tile4b_roughness"
+   AOMap: "tile4b_ao"
+   LightMap: ""
+   EmissiveMap: ""
+```
+
+### RenderType
+Selects which rendertype to use for the material.
+
+### Material
+This section holds all properties provided by the rendertype. There is no hardcoded requirement on what can go here, only what the rendertype's description knows.
+
+### Flags
+The flags section contains builtin properties that are not controlled by the rendertype (the rendertype is not even aware of them). They provided a quick and convenient way to set material flags that control render state that the game can manage better than Shader Patch. 
+
+The state of these flags will be edited into the munged models produced by the material munger. Despite the ability to use custom materials with cloth these flags have no impact on cloth rendering.
+
+### Flags.Transparent
+Enable or disable transparent rendering for models this material is applied to.
+
+### Flags.HardEdged
+Enable or disable hard edged rendering for models this material is applied to. That is when drawing any fragment with alpha value below 0.5 will be discarded and (unless Flags.Transparent is also set) any value above 0.5 will be set to 1.0
+
+### Flags.DoubleSided
+Enable or disable double sided rendering. By default back facing triangle are culled, setting this causes triangles to drawn on both sides.
+
+### Flags.StaticallyLit
+Mark the model as statically lit, causing it to stop receiving lighting from lights where `Static == 1`.
+
+### Textures
+This section names the textures used by the material. The exact name of the keys in this section vary per rendertype. The textures referenced here will be referenced in the resulting REQ file of the material.
+
