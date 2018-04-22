@@ -32,7 +32,7 @@ This rendertype unsurprisingly implements Phsyically Based Rendering using a Met
 
 | Texture | Description | `pbr` | `pbr.basic` | `pbr.emissive` |
 | ------- | ----------- | ----- | ----------- | -------------- |
-| `AlbedoMap` | Specifies the base colour map. | yes | yes | yes |
+| `AlbedoMap` | Specifies the base colour map. If the material is transparent then this texture should use premultiplied alpha. | yes | yes | yes |
 | `NormalMap` | Specifies the tangent space normal map. | yes | yes | yes |
 | `MetallicRoughnessMap` | Specifies the metallic-roughness map. Metallic Map in red channels and Roughness Map in green channel. | yes | no | yes |
 | `AOMap` | Specifies the ambient occlusion map. | yes | yes | yes |
