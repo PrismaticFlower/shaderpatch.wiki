@@ -4,7 +4,7 @@
    * [pbr](#pbr)
 
 ## Intro
-The material system in Shader Patch is designed to be generic and usable with custom rendertypes supplied by mods. However most people probably just want a few select rendertypes and Shader Patch aims to supply these out of the box as it were. The current selection of supplied rendertypes are listed here. (If you know a totally awesome rendering technique you'd really like a rendertype to be supplied, feel free to open an [Issue](https://github.com/SleepKiller/swbfii-shaderpatch/issues/new).)
+The material system in Shader Patch is designed to be generic and usable with custom rendertypes supplied by mods. However most people probably just want a few select rendertypes and Shader Patch aims to supply these out of the box as it were. The current selection of supplied rendertypes are listed here. (If you know a totally awesome rendering technique you'd really like a rendertype to be supplied for, feel free to open an [Issue](https://github.com/SleepKiller/swbfii-shaderpatch/issues/new).)
 
 ## Rendertypes List
 Okay so I lied a bit, Shader Patch doesn't actually have enough built in rendertypes to warrant a list yet. Instead have a direct description of the only rendertype it does have.
