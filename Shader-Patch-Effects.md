@@ -3,5 +3,5 @@ Shader Patch exposes additional rendering effects to mods that ask for them. The
 After effects are enabled there are some important things that happen. The first is that rendering for the game world will start to be done using FP16 textures. The games owns HDR rendering will be turned off and all world rendering will be done in linear space. These two things **will** cause noticeable visual differences between a normal map and a map using SP effects. They are however necessary to permit accurate PBR and future extensions Shader Patch will provide.
 
 ## Current Effects
-- [Color Grading & Tonemapping]()
+- [Colour Grading & Tonemapping](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Colour-Grading-&-Tonemapping-Effect)
 - [Bloom](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Bloom-Effect)
