@@ -12,4 +12,5 @@ Welcome to the swbfii-shaderpatch wiki!
 * [Shader Patch Textures](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Textures)
 * [Shader Patch Effects](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Effects)
 * [Shader Patch Supplied Rendertypes](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Supplied-Rendertypes)
+* [Developer Screen](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Developer-Screen)
 
