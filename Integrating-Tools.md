@@ -45,12 +45,20 @@ material_munge --sourcedir %SOURCE_DIR% --mungedsourcedir %MUNGE_DIR% --outputdi
 sp_texture_munge --sourcedir %SOURCE_DIR% --outputdir %MUNGE_DIR_SP% 2>>%MUNGE_LOG%
 ```
 
-The find the point at which `levelpack` is called to create the .lvl and add on of these commands after it.
+Also if this is a world add the following commands after the above ones.
+```batch
+@REM Shader Patch Effects Handling
+spfx_munge --sourcedir %SOURCE_DIR% --outputdir %MUNGE_DIR_SP% 2>>%MUNGE_LOG%
+configmunge -inputfile *.tmpfx -sourcedir %MUNGE_DIR_SP% -outputdir %MUNGE_DIR_SP% -chunkid fx -ext game_envfx 2>>%MUNGE_LOG%
+```
 
+Then find the point at which `levelpack` is called to create the .lvl and add on one of these commands after it.
 ```batch
 @REM For worlds.
 lvl_pack --sourcedir %%a --outputdir %OUTPUT_DIR_SP% -i %MUNGE_DIR_SP% -i %MUNGE_DIR% -i %WORLDS_COMMON_MUNGE_DIR% -e %COMMON_MUNGE_DIR%\core.files -e %COMMON_MUNGE_DIR%\common.files -e %COMMON_MUNGE_DIR%\ingame.files 2>>%MUNGE_LOG%
+```
 
+```batch
 @REM For sides.
 lvl_pack --sourcedir %SOURCE_DIR% --outputdir %OUTPUT_DIR_SP% -i %MUNGE_DIR_SP% -i %MUNGE_DIR% -i %SIDES_COMMON_MUNGE_DIR% -e %COMMON_MUNGE_DIR%\core.files -e %COMMON_MUNGE_DIR%\common.files -e %COMMON_MUNGE_DIR%\ingame.files 2>>%MUNGE_LOG%
 ```
