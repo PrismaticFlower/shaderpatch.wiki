@@ -27,3 +27,15 @@ Possible values for `STAGE` are.
 * Mid
 * OuterMid
 * Outer
+
+#### UseDirt
+Enable the use of a lens "dirt" texture. The texture will be blended with the bloom and added on top of it. The texture will be mapped across the entire screen.
+
+#### DirtScale
+Scale for the dirt texture, can either brighten the effect and make it more noticeable or darken it and make it more subtle.
+
+#### DirtTint
+Colour filter for the dirt texture.
+
+#### DirtName
+The name of the (Shader Patch) texture to use as the dirt texture. A reference to it will not (currently) automatically be generated in the resulting world .req and must instead be added manually or loaded by some other means.
