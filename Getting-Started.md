@@ -22,7 +22,7 @@ If you followed the integration instructions correctly you should now be getting
 When Shader Patch is installed and the custom materials are enabled it creates the empty file `data\shaderpatch\materials_enabled`. That means picking which `.lvl` to load is as simple as replacing your normal `ReadDataFile` call with this.
 
 ```lua
-if (ScriptCB_IsFileExist("..\\shaderpatch\\materials_enabled") == 1) then
+if (ScriptCB_IsFileExist("..\\shaderpatch\\installed") == 1) then
    -- Note the addition of 'SP\\'.
    ReadDataFile("dc:MOD\\SP\\MOD.lvl", "PBR_conquest")
 else
