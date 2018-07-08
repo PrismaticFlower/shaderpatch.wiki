@@ -3,7 +3,7 @@ Shader Patch includes a developer screen to let mod makers tweak things like eff
 
 ![Developer Screen as of v.0.5.0](http://i.cubeupload.com/ofz1t3.png)
 
-To get into the developer screen you first have to bind it to a key. To do so you just need to find and edit this section your `shader patch.yml` file.
+To get into the developer screen you simply have to press the key it is bound to. By default this is `\` however you can change it to whatever you like. To do so you just need to find and edit this section your `shader patch.yml` file.
 
 ```yaml
 Developer:
@@ -17,12 +17,5 @@ Developer:
    # '\': 0xDC 
    # 'Backspace': 0x08 
    # 'F12': 0x7B
-   ScreenToggle: 0x00
-```
-
-I use `\` personally so my ScreenToggle value looks like this.
-
-```yaml
-Developer:
    ScreenToggle: 0xDC
 ```
