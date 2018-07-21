@@ -10,7 +10,7 @@ The material system in Shader Patch is designed to be generic and usable with cu
 Okay so I lied a bit, Shader Patch doesn't actually have enough built in rendertypes to warrant a list yet. Instead have a direct description of the only rendertype it does have.
 
 ### pbr
-This rendertype unsurprisingly implements Phsyically Based Rendering using a Metallic-Roughness model. In order for it to render correctly Shader Patch's effects system must be active. It has three core variations, each describe below. This is not a guide to Phsyically Based Rendering, for that you'll have to look elsewhere I'm afraid.
+This rendertype unsurprisingly implements Phsyically Based Rendering using a Metallic-Roughness model. In order for it to render correctly Shader Patch's Effects System must be active with HDR rendering enabled. It has three core variations, each describe below. This is not a guide to Phsyically Based Rendering, for that you'll have to look elsewhere I'm afraid.
 
 | Rendertype  | Description |
 | ----------- | ----------- |
