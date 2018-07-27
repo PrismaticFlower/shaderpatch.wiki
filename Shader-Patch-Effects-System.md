@@ -5,7 +5,19 @@
     * [Direct Use and Per World Configs](#direct-use-and-per-world-configs)
 * [Individual Effect Documentation](#individual-effect-documentation)
   * [Control](#control)
-    * [Control.HDR Rendering](controlhdr-rendering)
+    * [Control.HDR Rendering](#controlhdr-rendering)
+  * [Post Processing.Color Grading](#post-processingcolor-grading)
+    * [Post Processing.Color Grading.Color Filter](#post-processingcolor-gradingcolor-filter)
+    * [Post Processing.Color Grading.Exposure](#post-processingcolor-gradingexposure)
+    * [Post Processing.Color Grading.Brightness](#post-processingcolor-gradingbrightness)
+    * [Post Processing.Color Grading.Saturation](#post-processingcolor-gradingsaturation)
+    * [Post Processing.Color Grading.Contrast](#post-processingcolor-gradingcontrast)
+    * [Post Processing.Color Grading.Shadows Color](#post-processingcolor-gradingshadows-color)
+    * [Post Processing.Color Grading.Shadows Offset](#post-processingcolor-gradingshadows-offset)
+    * [Post Processing.Color Grading.Midtones Color](#post-processingcolor-gradingmidtones-color)
+    * [Post Processing.Color Grading.Midtones Offset](#post-processingcolor-gradingmidtones-offset)
+    * [Post Processing.Color Grading.Highlights Color](#post-processingcolor-gradinghighlights-color)
+    * [Post Processing.Color Grading.Highlights Offset](#post-processingcolor-gradinghighlights-offset)
 
 ## Intro
 Shader Patch's so dubbed "Effects System" is a way modders can apply configurable rendering effects to their maps when Shader Patch is installed. It is designed to be easy to use, customizable and performant. 
@@ -70,4 +82,80 @@ TODO: Write documentation here.
 
 ### Control Config
 This one isn't actually an effect, rather it is the grouping used for settings that alter how the entire Effects System works.
+
 #### Control.HDR Rendering
+Switching this on causes two things to happen. The first one is that the game will be drawn to 16-bit floating point render targets, allowing pixels to go above 1.0 in brightness. The second is that the game will be (with some guesswork) drawn in a linear colour space.
+
+This is mostly here so PBR materials can be drawn correctly and for future extensions. Switching it on does come at a slight performance cost and does produce visually different results. (Whether or not it looks better or not for your mod is something for you to decide.)
+
+### Post Processing.Color Grading
+Always active post-processing Effect. Let's you adjust things like Exposure/Brightness, Saturation, Contrast, etc. Like all Post Processing Effects it is done before the interface/HUD is drawn and only ever affects the world.
+
+#### Post Processing.Color Grading.Color Filter
+A color to multiply the entire scene by. A typical use case would be to tint a specific the scene to adjust the overall feeling of the scene. Works better with light colors rather than dark ones.
+
+> TIP: Anytime you see a color editor you can click on the color preview icon to 
+> bring up a color picker.
+
+#### Post Processing.Color Grading.Exposure
+Adjust the exposure of the scene in EV space. Where by each step up is twice as bright (or dark) as the last. The following table illustrates this relationship.
+
+| Exposure | Brightness Factor |
+| -------- | ----------------- |
+| `-1.0`    | `0.5`            |
+| `0.0`    | `1.0`             |
+| `1.0`    | `2.0`             |
+| `2.0`    | `4.0`             |
+
+#### Post Processing.Color Grading.Brightness
+Adjust the brightness of the scene. Provided as a convenience alternative to tweaking Exposure.
+
+#### Post Processing.Color Grading.Saturation
+Adjust the satruation of the scene, making colors more or less 'vibrant'.
+
+> TIP: Normally I like to refrain from giving out artistic advice but I see so many 
+> people go *too* crazy with Satruation in their color grading that I feel I must place 
+> a few points
+> for people to keep in mind here.
+>
+> First remember that more vibrancy isn't automatically better. I've definitely noticed 
+> that people tend to be drawn to vibrant screenshots but there is a lot more to a 
+> game's art style than how it screenshots.
+>
+> Be sure to spend time actually playing the time and getting a grip on how the change  
+> impacts the feel of the game. Basically make sure your art style invokes the desired  
+> feeling in the player and isn't just visually striking (where in screenshots well but 
+> ultimately doesn't serve gameplay well).
+>
+> The second thing is very related to the first and it is to not be afraid of decreasing
+> the Saturation. If you're wanting say a harsh feeling environment doing so may help a 
+> fair bit in creating that feeling.
+>
+> Overall the general point is use Saturation (and Color Grading) to help create the 
+> feel
+> of the world, not to help create screenshots.
+
+#### Post Processing.Color Grading.Contrast
+Increas or decrease the contrast of colors in the scene.
+
+#### Post Processing.Color Grading.Shadows Color
+Adjust the tint of shadow colors in the scene.
+
+#### Post Processing.Color Grading.Shadows Offset
+Offset the luminance of shadow colors in the scene.
+
+> TIP: I've found that with this and the the other `* Offset` settings it can be best 
+> to start with small values like `0.001` or `-0.001` to see what it does for you and 
+> go from there.
+
+#### Post Processing.Color Grading.Midtones Color
+Adjust the tint of midtone colors in the scene.
+
+#### Post Processing.Color Grading.Midtones Offset
+Offset the luminance of midtone colors in the scene.
+
+#### Post Processing.Color Grading.Highlights Color
+Adjust the tint of highlight colors in the scene.
+
+#### Post Processing.Color Grading.Highlights Offset
+Offset the luminance of highlight colors in the scene.
