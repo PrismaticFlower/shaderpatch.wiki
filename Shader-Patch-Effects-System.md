@@ -18,6 +18,19 @@
     * [Post Processing.Color Grading.Midtones Offset](#post-processingcolor-gradingmidtones-offset)
     * [Post Processing.Color Grading.Highlights Color](#post-processingcolor-gradinghighlights-color)
     * [Post Processing.Color Grading.Highlights Offset](#post-processingcolor-gradinghighlights-offset)
+  * [Post Processing.Bloom](#post-processingbloom)
+    * [Post Processing.Bloom.Enabled](#post-processingbloomenabled)
+    * [Post Processing.Bloom.Threshold](#post-processingbloomthreshold)
+    * [Post Processing.Bloom.Intensity](#post-processingbloomintensity)
+    * [Post Processing.Bloom.Tint](#post-processingbloomtint)
+    * [Post Processing.Bloom.Use Dirt](#post-processingbloomuse-dirt)
+    * [Post Processing.Bloom.Dirt Scale](#post-processingbloomdirt-scale)
+    * [Post Processing.Bloom.Dirt Tint](#post-processingbloomdirt-tint)
+    * [Post Processing.Bloom.Dirt Texture](#post-processingbloomdirt-texture)
+  * [Post Processing.Vignette](#post-processingvignette)
+    * [Post Processing.Vignette.Enabled](#post-processingvignetteenabled)
+    * [Post Processing.Vignette.End](#post-processingvignetteend)
+    * [Post Processing.Vignette.Start](#post-processingvignettestart)
 
 ## Intro
 Shader Patch's so dubbed "Effects System" is a way modders can apply configurable rendering effects to their maps when Shader Patch is installed. It is designed to be easy to use, customizable and performant. 
@@ -80,6 +93,9 @@ TODO: Write documentation here.
 
 ## Individual Effect Documentation
 
+> TIP: In the Developer Screen, anytime you see a color editor you can click on the 
+> color preview icon to bring up a color picker.
+
 ### Control Config
 This one isn't actually an effect, rather it is the grouping used for settings that alter how the entire Effects System works.
 
@@ -93,9 +109,6 @@ Always active post-processing Effect. Let's you adjust things like Exposure/Brig
 
 #### Post Processing.Color Grading.Color Filter
 A color to multiply the entire scene by. A typical use case would be to tint a specific the scene to adjust the overall feeling of the scene. Works better with light colors rather than dark ones.
-
-> TIP: Anytime you see a color editor you can click on the color preview icon to 
-> bring up a color picker.
 
 #### Post Processing.Color Grading.Exposure
 Adjust the exposure of the scene in EV space. Where by each step up is twice as bright (or dark) as the last. The following table illustrates this relationship.
@@ -159,3 +172,69 @@ Adjust the tint of highlight colors in the scene.
 
 #### Post Processing.Color Grading.Highlights Offset
 Offset the luminance of highlight colors in the scene.
+
+### Post Processing.Bloom
+Effect that causes bright pixels to bleed into their neighbours. Effectively a nicer 
+looking, more configurable version of the game's stock bloom. 
+
+Not documented here are the 'Individual Scales & Tints' settings. These settings are
+no longer well defined or intuitive and will likely be removed to eke a little bit more
+performance out of the Bloom shaders.
+
+#### Post Processing.Bloom.Enabled
+Whether or not the Bloom Effect will be used or not.
+
+#### Post Processing.Bloom.Threshold
+The brightness threshold a pixel has to pass in order to contribute to the Bloom.
+
+The default value for this is `0.5` and should be good in most cases as this is the 
+treshold used by the game's stock bloom by default. If you have a different 
+threshold for the stock bloom you should set this to that.
+
+When using `HDR Rendering` you should set this to at least `1.0` or higher.
+
+#### Post Processing.Bloom.Intensity
+Sets the scale for the overall intensity of the Bloom. Lower values give a softer glow
+while higher values give a more overwhelming glow.
+
+#### Post Processing.Bloom.Tint
+Sets the color to tint the Bloom with. 
+
+#### Post Processing.Bloom.Use Dirt
+Whether to use a Lens Dirt texture or not.
+
+#### Post Processing.Bloom.Dirt Scale
+Intensity scale applied to the Bloom dirt.
+
+#### Post Processing.Bloom.Dirt Tint
+Sets the color to tint the Dirt with.
+
+#### Post Processing.Bloom.Dirt Texture
+Sets name of the texture to use as the Lens Dirt. The texture must be munged with 
+`sp_texture_munge` and be available (loaded) ingame. 
+
+There are currently no builtin dirt textures but I would like to [change](https://github.com/SleepKiller/swbfii-shaderpatch/issues/20) this.
+
+### Post Processing.Vignette
+Vignette is a lens effect that causes the edges of an image to be darkend. It is a very 
+cheap to evaluate effect and it can help draw the player's focus to centre of the 
+screen. 
+
+Because of how cheap it is to evaluate the effect is enabled by default, so remember to 
+disable it if it doesn't fit your mod's art style.
+
+#### Post Processing.Vignette.Enabled
+Whether to use the Vignette effect or not.
+
+#### Post Processing.Vignette.End
+End distance of the darkening. Lowering this will increase the darkening 
+around the image edges, while increasing it will decrease the darkening around 
+the image edges.
+
+#### Post Processing.Vignette.Start
+Start distance of the darkening, increasing this will increase the distance (from the 
+centre of the image) at which the image starts to darken, while decreasing it will 
+reduce it.
+
+> TIP: To see the way the falloff of the effect works set `End` to `0.5` and `Start` to 
+> `0.0`.
