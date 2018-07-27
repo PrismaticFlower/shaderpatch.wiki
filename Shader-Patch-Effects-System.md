@@ -4,6 +4,8 @@
   * [Saving Config for Direct Use](#saving-config-for-direct-use)
     * [Direct Use and Per World Configs](#direct-use-and-per-world-configs)
 * [Individual Effect Documentation](#individual-effect-documentation)
+  * [Control](#control)
+    * [Control.HDR Rendering](controlhdr-rendering)
 
 ## Intro
 Shader Patch's so dubbed "Effects System" is a way modders can apply configurable rendering effects to their maps when Shader Patch is installed. It is designed to be easy to use, customizable and performant. 
@@ -60,4 +62,12 @@ end
 ```
 
 Now you never need to worry about copying around the Effects config and you have the ability to use a unique config with each of your maps.
+
 ### Saving Config for use with Custom Materials
+TODO: Write documentation here.
+
+## Individual Effect Documentation
+
+### Control Config
+This one isn't actually an effect, rather it is the grouping used for settings that alter how the entire Effects System works.
+#### Control.HDR Rendering
