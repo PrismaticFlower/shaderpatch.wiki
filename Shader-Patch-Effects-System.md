@@ -31,6 +31,16 @@
     * [Post Processing.Vignette.Enabled](#post-processingvignetteenabled)
     * [Post Processing.Vignette.End](#post-processingvignetteend)
     * [Post Processing.Vignette.Start](#post-processingvignettestart)
+  * [Post Processing.Film Grain](#post-processingfilm-grain)
+    * [Post Processing.Film Grain.Enabled](#post-processingfilm-grainenabled)
+    * [Post Processing.Film Grain.Colored](#post-processingfilm-graincolored)
+    * [Post Processing.Film Grain.Amount](#post-processingfilm-grainamount)
+    * [Post Processing.Film Grain.Color Amount](#post-processingfilm-graincolor-amount)
+    * [Post Processing.Film Grain.Luma Amount](#post-processingfilm-grainluma-amount)
+  * [Soft Shadows](#soft-shadows)
+    * [Soft Shadows.Enabled](#soft-shadowsenabled)
+    * [Soft Shadows.Radius Scale](#soft-shadowsradius-scale)
+
 
 ## Intro
 Shader Patch's so dubbed "Effects System" is a way modders can apply configurable rendering effects to their maps when Shader Patch is installed. It is designed to be easy to use, customizable and performant. 
@@ -238,3 +248,45 @@ reduce it.
 
 > TIP: To see the way the falloff of the effect works set `End` to `0.5` and `Start` to 
 > `0.0`.
+
+### Post Processing.Film Grain
+This effect adds visual noise to the scene to simulate Film Grain. This effect is off 
+by default because of how art style dependent it is. For some art styles it'll be a 
+great fit and for others it won't be. In the former case the effect comes with some 
+nice settings to let you tweak it to (hopefully!) be just what your mod needs.
+
+#### Post Processing.Film Grain.Enabled
+Whether to use the Film Grain effect or not.
+
+#### Post Processing.Film Grain.Colored
+Whether the Film Grain will be colored or not. Colored Film Grain uses different noise 
+values for each color channel. 
+
+#### Post Processing.Film Grain.Amount
+The overall visibility of the Film Grain.
+
+#### Post Processing.Film Grain.Size
+The size of the noise in the Film Grain. 
+
+#### Post Processing.Film Grain.Color Amount
+The amount each color channel will differ from each other when Colored Film Grain is 
+enabled. A value of `0.0` would effectively be the same as having Colored Film Grain 
+off, while a value of `1.0` will make each color channel completely independent.
+
+#### Post Processing.Film Grain.Luma Amount
+Controls the overall luminance of the Film Grain. Lower values will cause the Film 
+Grain to primarily show up in brighter parts of the image. 
+
+### Soft Shadows
+An effect that performs a depth-based blur over the game's stencil shadows to produce 
+fake (as in not physically based) soft shadows. Although slightly expensive this effect 
+can produce reasonably convincing and nice looking soft shadows. It is off by default 
+but if soft shadows appeal to you then by all means switch it on.
+
+#### Soft Shadows.Enabled
+Whether the Soft Shadows effect is enabled or not.
+
+#### Soft Shadows.Radius Scale
+Set scale of the disc used to collect blur samples. Higher values produce softer 
+looking shadows but too high values can start to produce artifacts, lower values give 
+smaller, more sharp looking penumbras.
