@@ -26,7 +26,7 @@ This rendertype unsurprisingly implements Phsyically Based Rendering using a Met
 | `Metallicness` | Metallicness factor. | `scaler` | In the case of `pbr.basic` it is the only Metallicness value. |
 | `Roughness` | Roughness factor. | `scaler` | In the case of `pbr.basic` it is the only Roughness value. |
 | `AOStrength` | AO multiplier. | `scaler` | Value will be multiplied with AO map to lighten or darken shadowing. |
-| `EmissiveStrength` | Emission multiplier. | `scaler` | Value will be multiplied with Emissive map to increase or decrease the brightness. |
+| `EmissivePower` | Emission power. | `scaler` | Value determining how much to increase or decrease the brightness of emissive textures. `0.0` is no change. |
 
 #### Texture Properties
 
