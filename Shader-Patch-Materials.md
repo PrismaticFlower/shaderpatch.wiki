@@ -7,6 +7,7 @@
    * [Flags.HardEdged](#flagshardedged)
    * [Flags.DoubleSided](#flagsdoubleSided)
    * [Flags.StaticallyLit](#flagsstaticallylit)
+   * [Flags.Unlit](#flagsunlit)
 
 
 ## Intro
@@ -31,7 +32,7 @@ Material:
    Roughness: 1.0
    
    AOStrength: 1.0
-   EmissiveStrength: 1.0
+   EmissivePower: 0.0
 
 Flags:
    Transparent: no
@@ -70,6 +71,9 @@ Enable or disable double sided rendering. By default back facing triangle are cu
 
 ### Flags.StaticallyLit
 Mark the model as statically lit, causing it to stop receiving lighting from lights where `Static == 1`.
+
+### Flags.Unlit
+Disable lighting for the material. If the rendertype being used doesn't support unlit materials then this will cause a model to not be rendered. (Inversely for any rendertype that only supports unlit materials not setting this will cause the same thing.)
 
 ### Textures
 This section names the textures used by the material. The exact name of the keys in this section vary per rendertype. The textures referenced here will be referenced in the resulting REQ file of the material.
