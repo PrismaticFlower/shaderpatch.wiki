@@ -4,7 +4,7 @@
 2. [Integrate Tools](#integrate-tools)
    * [Integrating for Worlds](#integrating-for-worlds)
    * [Integrating for Sides](#integrating-for-sides)
-   * [Manual Integration](#manual-integration)
+   * [Making Clean Work](#making-clean-work)
 
 ## Intro
 Shader Patch comes with a set of tools to support custom material creation. In order to use custom materials in your mod you must integrate these tools into your munge process. 
@@ -31,38 +31,15 @@ To begin simply open up `Worlds\munge_world.bat` in your favourite text editor. 
 ### Integrating for Sides
 Almost the same as above, open up `Worlds\munge_side.bat`. Go over [here](https://gist.github.com/SleepKiller/bebcc8506eeced33f2ee52f29e63d154), copy and replace.
 
+### Making Clean Work
+Now because Shader Patch's integration introduces a new intermediate directory for it's munge files when you hit Clean this any munged SP textures/materials/etc won't actually be cleaned. This is annoying as manually cleaning is a pain and there are times when you do have to do a completely fresh munge.
+
+With that in mind let's set about automating it. This is more complicated than integrating the mungers themselves because each Side, World, etc has its own `clean.bat` that controls what directories get cleaned. This means that if we have a world `TEST` and we want to add automated SP cleaning for it then we need to edit `_BUILD\Worlds\TEST\clean.bat`, likewise if we want to do the same thing for a side named `TEST` we'll need to edit `_BUILD\SIDE\TEST\clean.bat`.
+
+In both cases however the edits are the same and you can find them already done to `clean.bat` over [here](https://gist.github.com/SleepKiller/2d04a70d23de10f4586242afd5812119).
+
 ### Manual Integration 
-But, but, but what if I have customized my munge world/side scripts? Not to fear, integration is actually only a couple of commands.
-
-First identify the point where afterwhich all files are munged but `levelpack` has yet to be called. Right after that point insert the following commands. 
-
-```batch
-@REM Shader Patch Mungers
-set MUNGE_DIR_SP=%MUNGE_DIR%_SP
-set OUTPUT_DIR_SP=%OUTPUT_DIR%\SP
-
-material_munge --sourcedir %SOURCE_DIR% --mungedsourcedir %MUNGE_DIR% --outputdir %MUNGE_DIR_SP% --descdir %MUNGE_BIN_DIR%\rendertype_descriptions 2>>%MUNGE_LOG%
-sp_texture_munge --sourcedir %SOURCE_DIR% --outputdir %MUNGE_DIR_SP% 2>>%MUNGE_LOG%
-```
-
-Also if this is a world add the following commands after the above ones.
-```batch
-@REM Shader Patch Effects Handling
-spfx_munge --sourcedir %SOURCE_DIR% --outputdir %MUNGE_DIR_SP% 2>>%MUNGE_LOG%
-configmunge -inputfile *.tmpfx -sourcedir %MUNGE_DIR_SP% -outputdir %MUNGE_DIR_SP% -chunkid fx -ext game_envfx 2>>%MUNGE_LOG%
-```
-
-Then find the point at which `levelpack` is called to create the .lvl and add on one of these commands after it.
-```batch
-@REM For worlds.
-lvl_pack --sourcedir %%a --outputdir %OUTPUT_DIR_SP% -i %MUNGE_DIR_SP% -i %MUNGE_DIR% -i %WORLDS_COMMON_MUNGE_DIR% -e %COMMON_MUNGE_DIR%\core.files -e %COMMON_MUNGE_DIR%\common.files -e %COMMON_MUNGE_DIR%\ingame.files 2>>%MUNGE_LOG%
-```
-
-```batch
-@REM For sides.
-lvl_pack --sourcedir %SOURCE_DIR% --outputdir %OUTPUT_DIR_SP% -i %MUNGE_DIR_SP% -i %MUNGE_DIR% -i %SIDES_COMMON_MUNGE_DIR% -e %COMMON_MUNGE_DIR%\core.files -e %COMMON_MUNGE_DIR%\common.files -e %COMMON_MUNGE_DIR%\ingame.files 2>>%MUNGE_LOG%
-```
-If you've customized your munge variables as well you'll need to update those to!
+TODO: Write manual integration documentation here.
 
 ### End
 Assuming you took one of the above integration steps you're now all setup to start munging custom materials!
