@@ -38,9 +38,8 @@ There are three key things you need to learn before you're all set. Links to the
 * [Materials](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Materials)
 * [Textures](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Textures)
 * [Supplied Rendertypes](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Supplied-Rendertypes)
-* [Effects](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Effects)
+* [Effects](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Effects-System)
 * [Developer Screen](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Developer-Screen)
+* [Reference Maps](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Materials-&-Effects-Reference-Map)
 
-Also [here](https://drive.google.com/open?id=1vKV6zo-s-eojiks7H-6L1_X37qg9kWtf) are some example `.mtrl` and `.tex` files. The accompanying `.png` files to the `.tex` files are not included because I do not have any PBR test files I can legally redistribute.
-
-Have fun, feel free to ask questions and maybe if Shader Patch proves useful to you contribute to it. Improvements to this documentation would be greatly appreciated!
+Have fun, feel free to ask questions and maybe if Shader Patch proves useful to you contribute to it. Improvements to this documentation would be greatly appreciated! 
