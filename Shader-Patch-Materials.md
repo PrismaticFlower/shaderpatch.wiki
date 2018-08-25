@@ -8,6 +8,8 @@
    * [Flags.DoubleSided](#flagsdoubleSided)
    * [Flags.StaticallyLit](#flagsstaticallylit)
    * [Flags.Unlit](#flagsunlit)
+   * [Textures](#textures)
+      * [Builtin Textures](#builtin-textures)
 
 
 ## Intro
