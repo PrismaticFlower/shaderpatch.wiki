@@ -76,7 +76,15 @@ Mark the model as statically lit, causing it to stop receiving lighting from lig
 Disable lighting for the material. If the rendertype being used doesn't support unlit materials then this will cause a model to not be rendered. (Inversely for any rendertype that only supports unlit materials not setting this will cause the same thing.)
 
 ### Textures
-This section names the textures used by the material. The exact name of the keys in this section vary per rendertype. The textures referenced here will be referenced in the resulting REQ file of the material.
+This section names the textures used by the material. The exact name of the keys in this section vary per rendertype. The textures referenced here will be referenced in the resulting REQ file of the material. 
+
+#### Builtin Textures
+Texture can also be set to special "builtin" textures that SP provides itself and do not need to be included in a world. All builtin textures are prefixed with `$` to indicate their status as builtin textures. Currently the following are provided.
+
+| Name | Description |
+| ---- | ----------- |
+| `$null_ao` | A completely white 4x4 texture that can be used when a rendertype requires a AO map but the material has none. |
+| `$null_normalmap` | A 4x4 normal map that always points directly away from the surface. (Ie has the color R = 0.5, G = 0.5, B = 1.0). |
 
 ## Munger
 In general you shouldn't have to worry about the actual tool itself and can instead focus on the material files. But if you find yourself in the need of writing a script to call it or feel the urge to invoke it directly this section contains documentation on `material_munge.exe`'s command arguments.
