@@ -19,7 +19,7 @@ All rendertypes with a `SpecularExponent` of `64.0` should aim to simply be fast
 
 ### Texture Properties
 
-* `DiffuseMap` - Set the diffuse map, same as the game's normal diffuse texture. Should use `BC1` or `BC3` format. (See [here](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) The alpha channel is never the gloss map, instead it is (if transparency is enabled in the material flags) transparency If the texture is being used in a transparent material then `PremultiplyAlpha` should be `true`.
+* `DiffuseMap` - Set the diffuse map, same as the game's normal diffuse texture. Should use `BC1` or `BC3` format. (See [here](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) The alpha channel is never the gloss map, instead it is (if transparency is enabled in the material flags) transparency If the texture is being used in a transparent material then `PremultiplyAlpha` should be `true`. If the material will be used with HDR rendering then `sRGB` should be `true`, otherwise it should be `false`.
 
 * ` DetailMap` - Set the detail map to be blended with the diffuse map by doing `Diffuse * (Detail * 2)`. Format should be `BC1`.
 
