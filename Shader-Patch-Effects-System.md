@@ -18,6 +18,8 @@
     * [Post Processing.Color Grading.Midtones Offset](#post-processingcolor-gradingmidtones-offset)
     * [Post Processing.Color Grading.Highlights Color](#post-processingcolor-gradinghighlights-color)
     * [Post Processing.Color Grading.Highlights Offset](#post-processingcolor-gradinghighlights-offset)
+    * [Post Processing.Color Grading.Channel Mixer](#post-processingcolor-gradingchannel-mixer)
+    * [Post Processing.Color Grading.HSV Adjustments](#post-processingcolor-gradinghsv-adjustments)
   * [Post Processing.Bloom](#post-processingbloom)
     * [Post Processing.Bloom.Enabled](#post-processingbloomenabled)
     * [Post Processing.Bloom.Threshold](#post-processingbloomthreshold)
@@ -167,10 +169,6 @@ Adjust the tint of shadow colors in the scene.
 #### Post Processing.Color Grading.Shadows Offset
 Offset the luminance of shadow colors in the scene.
 
-> TIP: I've found that with this and the the other `* Offset` settings it can be best 
-> to start with small values like `0.001` or `-0.001` to see what it does for you and 
-> go from there.
-
 #### Post Processing.Color Grading.Midtones Color
 Adjust the tint of midtone colors in the scene.
 
@@ -182,6 +180,13 @@ Adjust the tint of highlight colors in the scene.
 
 #### Post Processing.Color Grading.Highlights Offset
 Offset the luminance of highlight colors in the scene.
+
+#### Post Processing.Color Grading.Channel Mixer
+Mix color channels with each other. The `Red`, `Green` and `Blue` controls each respectively control which colors will
+contribute their channel's final color. By default each channel is made up using only itself. 
+
+#### Post Processing.Color Grading.HSV Adjustments
+Adjust the colors in HSV space. The `Hue` adjustment will be added in while the `Saturation` and `Value` adjustments will be multiplied in.
 
 ### Post Processing.Bloom
 Effect that causes bright pixels to bleed into their neighbours. Effectively a nicer 
