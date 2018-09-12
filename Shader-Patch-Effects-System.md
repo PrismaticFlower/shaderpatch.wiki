@@ -20,6 +20,13 @@
     * [Post Processing.Color Grading.Highlights Offset](#post-processingcolor-gradinghighlights-offset)
     * [Post Processing.Color Grading.Channel Mixer](#post-processingcolor-gradingchannel-mixer)
     * [Post Processing.Color Grading.HSV Adjustments](#post-processingcolor-gradinghsv-adjustments)
+  * [Post Processing.Color Grading.Filmic Tonemapping](#post-processingcolor-gradingfilmic-tonemapping)
+    * [Post Processing.Color Grading.Filmic Tonemapping.Curve Preview Range](#post-processingcolor-gradingfilmic-tonemappingcurve-preview-range)
+    * [Post Processing.Color Grading.Filmic Tonemapping.Toe Strength](#post-processingcolor-gradingfilmic-tonemappingtoe-strength)
+    * [Post Processing.Color Grading.Filmic Tonemapping.Toe Length](#post-processingcolor-gradingfilmic-tonemappingtoe-length)
+    * [Post Processing.Color Grading.Filmic Tonemapping.Shoulder Strength](#post-processingcolor-gradingfilmic-tonemappingshoulder-strength)
+    * [Post Processing.Color Grading.Filmic Tonemapping.Shoulder Length](#post-processingcolor-gradingfilmic-tonemappingshoulder-length)
+    * [Post Processing.Color Grading.Filmic Tonemapping.Shoulder Angle](#post-processingcolor-gradingfilmic-tonemappingshoulder-angle)
   * [Post Processing.Bloom](#post-processingbloom)
     * [Post Processing.Bloom.Enabled](#post-processingbloomenabled)
     * [Post Processing.Bloom.Threshold](#post-processingbloomthreshold)
@@ -187,6 +194,29 @@ contribute their channel's final color. By default each channel is made up using
 
 #### Post Processing.Color Grading.HSV Adjustments
 Adjust the colors in HSV space. The `Hue` adjustment will be added in while the `Saturation` and `Value` adjustments will be multiplied in.
+
+### Post Processing.Color Grading.Filmic Tonemapping
+Shader Patch comes with the ability to render the game to floating point render targets, in a linear color space and some custom rendertypes (PBR ones) even require it to be. Since this is also makes it possible for some **very** bright surfaces to find their way into the scene Shader Patch obviously has a tonemapper that can be used to reign everything in for display.
+
+SP uses John Hable's [one](filmicworlds.com/blog/filmic-tonemapping-with-piecewise-power-curves/) that is designed to be easy for artists to work with. In the future I'd like to provide more tonemapping operators for modders to select from but for now this sounded like a good option to me. As I actually know very little about the intricacies of HDR rendering most of the following is just going to be following off John Hable's information. (And for better descriptions of everything it's probably better to check out `User Params` section of his blog post linked above.)
+
+#### Post Processing.Color Grading.Filmic Tonemapping.Curve Preview Range
+Sets the range of input values for the curve preview.
+
+#### Post Processing.Color Grading.Filmic Tonemapping.Toe Strength
+Controls the strength of the toe at the bottom of the curve.
+
+#### Post Processing.Color Grading.Filmic Tonemapping.Toe Length
+Controls the length of the toe at the bottom of the curve. John Hable's recommends setting this to a constant value and using `Toe Strength` adjust the toe, but that doesn't mean you shouldn't play around with it. Just be aware of that. 
+
+#### Post Processing.Color Grading.Filmic Tonemapping.Shoulder Strength
+Controls where the shoulder curve starts.
+
+#### Post Processing.Color Grading.Filmic Tonemapping.Shoulder Length
+Controls how many F-stops to add into the dynamic range of the curve.
+
+#### Post Processing.Color Grading.Filmic Tonemapping.Shoulder Angle
+Controls how much overshoot to add to the shoulder, the more overshoot the steeper the angle of the curve.
 
 ### Post Processing.Bloom
 Effect that causes bright pixels to bleed into their neighbours. Effectively a nicer 
