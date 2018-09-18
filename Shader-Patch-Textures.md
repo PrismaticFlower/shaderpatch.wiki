@@ -72,6 +72,8 @@ If you're unsure what sRGB is and what to set this then refer to the table below
 A boolean value indicating whether to convert the input image to premultiplied alpha or not. The correct value for this depends on the target rendertype of the material using this texture. If the material transparent textures to have premultiplied alpha then this should be `yes` else it should be `no`. If the input texture has no alpha channel it should always be `no`.
 
 ### WrapMode
+**Important**: Samplers and texture are planned to be decoupled in the next version and as such this setting will be removed and replaced with material sampling controls instead of per-texture controls.
+
 A string selecting the wrap mode to use when sampling the texture. The following values are valid.
 
 | Mode | Description |
@@ -81,6 +83,8 @@ A string selecting the wrap mode to use when sampling the texture. The following
 | mirror | UV coordinates outside the range [0,1] will cause the texture to mirror at each [0,1] interval. |
 
 ### Filter
+**Important**: Samplers and texture are planned to be decoupled in the next version and as such this setting will be removed and replaced with material sampling controls instead of per-texture controls.
+
 The filter to use when sampling the texture.
 
 | Mode | Description |
