@@ -8,6 +8,7 @@ Welcome to the swbfii-shaderpatch wiki!
 
 * [Getting Started](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Getting-Started)
 * [Integrating Tools](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Integrating-Tools)
+* [Tutorials](https://github.com/SleepKiller/shaderpatch/wiki/Tutorials)
 * [Shader Patch Materials](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Materials)
 * [Shader Patch Textures](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Textures)
 * [Shader Patch Effects System](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Shader-Patch-Effects-System)
