@@ -5,6 +5,8 @@ So I thought about what would be a neat example of how Shader Patch's materials 
 
 We'll be using this texture later on in the tutorial so if you're wanting to follow it word for word download this. Also make a custom `rep` side ready to munge, as that is what we'll be editing.
 
+![repinfclonecommander.png](http://u.cubeupload.com/SleepKiller/repinfclonecommander.png)
+
 ## How Shader Patch's materials work
 So first I want to quickly explain some terminology.
 
