@@ -1,6 +1,8 @@
 ## pbr
 This rendertype unsurprisingly implements Phsyically Based Rendering using a Metallic-Roughness model. In order for it to render correctly Shader Patch's Effects System must be active with HDR rendering enabled. It has three core variations, each describe below. This is not a guide to Phsyically Based Rendering, for that you'll have to look elsewhere I'm afraid.
 
+`pbr` materials always ignore vertex colours.
+
 | Rendertype  | Description |
 | ----------- | ----------- |
 | `pbr`  | Fairly typical PBR shader, takes `AlbedoMap`, `NormalMap`, `MetallicRoughnessMap` and `AOMap` as input.  |
