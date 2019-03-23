@@ -12,9 +12,9 @@ Shader Patch comes with a set of tools to support custom material creation. In o
 This guide will teach you how to do just that. The process should be incredibly simple, but the guide does assume that you've already installed Shader Patch and that you're familiar with (at least to a basic extent) the structure of the modtools.
 
 ## Install Tools
-First you're going to go to your game's install directory. From here you're going to go into `data\shaderpatch\bin\`, once there select everything in the folder and hit copy. (Pedantically you can leave the VC++ redistributable behind, but who has time for that! There are materials to make!)
+First you're going to hit up the [latest](https://github.com/SleepKiller/swbfii-shaderpatch/releases/latest) release page and look for either `shaderpatch-x64-tools.zip` or `shaderpatch-x86-tools.zip`. Unless you're on a 32-bit version of Windows you should grab `shaderpatch-x64-tools.zip`.
 
-Next you're going to go to your modtools install directory, from there you'll go into `ToolsFL\bin\` and paste the copied files from `data\shaderpatch\bin\` into it. 
+Next you're going to go to your modtools install directory, from there you'll go into `ToolsFL\bin\` and paste the files found inside the downloaded zip into it.
 
 The tools are now installed and ready to be called from the munge scripts.
 
