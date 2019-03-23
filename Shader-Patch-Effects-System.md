@@ -20,13 +20,16 @@
     * [Post Processing.Color Grading.Highlights Offset](#post-processingcolor-gradinghighlights-offset)
     * [Post Processing.Color Grading.Channel Mixer](#post-processingcolor-gradingchannel-mixer)
     * [Post Processing.Color Grading.HSV Adjustments](#post-processingcolor-gradinghsv-adjustments)
-  * [Post Processing.Color Grading.Filmic Tonemapping](#post-processingcolor-gradingfilmic-tonemapping)
-    * [Post Processing.Color Grading.Filmic Tonemapping.Curve Preview Range](#post-processingcolor-gradingfilmic-tonemappingcurve-preview-range)
-    * [Post Processing.Color Grading.Filmic Tonemapping.Toe Strength](#post-processingcolor-gradingfilmic-tonemappingtoe-strength)
-    * [Post Processing.Color Grading.Filmic Tonemapping.Toe Length](#post-processingcolor-gradingfilmic-tonemappingtoe-length)
-    * [Post Processing.Color Grading.Filmic Tonemapping.Shoulder Strength](#post-processingcolor-gradingfilmic-tonemappingshoulder-strength)
-    * [Post Processing.Color Grading.Filmic Tonemapping.Shoulder Length](#post-processingcolor-gradingfilmic-tonemappingshoulder-length)
-    * [Post Processing.Color Grading.Filmic Tonemapping.Shoulder Angle](#post-processingcolor-gradingfilmic-tonemappingshoulder-angle)
+  * [Post Processing.Tonemapping](#post-processingtonemapping)
+    * [Post Processing.Tonemapping.Tonemapper](#post-processingtonemappingtonemapper)
+    * [Post Processing.Tonemapping.Curve Preview Range](#post-processingtonemappingcurve-preview-range)
+    * [Post Processing.Tonemapping.Filmic.Toe Strength](#post-processingtonemappingfilmictoe-strength)
+    * [Post Processing.Tonemapping.Filmic.Toe Length](#post-processingtonemappingfilmictoe-length)
+    * [Post Processing.Tonemapping.Filmic.Shoulder Strength](#post-processingtonemappingfilmicshoulder-strength)
+    * [Post Processing.Tonemapping.Filmic.Shoulder Length](#post-processingtonemappingfilmicshoulder-length)
+    * [Post Processing.Tonemapping.Filmic.Shoulder Angle](#post-processingtonemappingfilmicshoulder-angle)
+    * [Post Processing.Tonemapping.Filmic.Shoulder Angle](#post-processingtonemappingfilmicshoulder-angle)
+    * [Post Processing.Tonemapping.Filmic Heji 2015.Whitepoint](#post-processingtonemappingfilmicheji2015whitepoint)
   * [Post Processing.Bloom](#post-processingbloom)
     * [Post Processing.Bloom.Enabled](#post-processingbloomenabled)
     * [Post Processing.Bloom.Threshold](#post-processingbloomthreshold)
@@ -46,10 +49,6 @@
     * [Post Processing.Film Grain.Amount](#post-processingfilm-grainamount)
     * [Post Processing.Film Grain.Color Amount](#post-processingfilm-graincolor-amount)
     * [Post Processing.Film Grain.Luma Amount](#post-processingfilm-grainluma-amount)
-  * [Soft Shadows](#soft-shadows)
-    * [Soft Shadows.Enabled](#soft-shadowsenabled)
-    * [Soft Shadows.Radius Scale](#soft-shadowsradius-scale)
-
 
 ## Intro
 Shader Patch's so dubbed "Effects System" is a way modders can apply configurable rendering effects to their maps when Shader Patch is installed. It is designed to be easy to use, customizable and performant. 
@@ -74,8 +73,14 @@ Now all that is left to is load the `.mspfx` file from your Lua scripts. The sim
 
 Then at some point in your Lua code, likely just after you've loaded the world's `.lvl`, you'll put the following snippet.
 ```lua
--- First check if SP is active.
-if (ScriptCB_IsFileExist("..\\shaderpatch\\installed") == 1) then
+-- Load the Shader Patch API
+ReadDataFile("shader_patch_api.script")
+ScriptCB_DoFile("shader_patch_api")
+
+-- Check if Shader Patch is installed and if it is test the version.
+local useShaderPatch = gSP_Installed and SP_TestVersion(1, 0, 0)
+
+if useShaderPatch  then
    -- In this example we'll have put mod_config.mspfx in the same folder as core.lvl
    ReadDataFile("dc:mod_config.mspfx")
 end
@@ -100,7 +105,7 @@ you can find a munge_world.bat with the changes already applied. Just copy that 
 
 Now after we've done that and save `configname.mspfx` config in the aforementioned `munged` folder of our map, all we then need to do is update our Lua script to this.
 ```lua
-if (ScriptCB_IsFileExist("..\\shaderpatch\\installed") == 1) then
+if useShaderPatch then
    ReadDataFile("dc:mapID\\configname.mspfx") 
 end
 ```
@@ -119,7 +124,7 @@ TODO: Write documentation here.
 This one isn't actually an effect, rather it is the grouping used for settings that alter how the entire Effects System works.
 
 #### Control.HDR Rendering
-Switching this on causes two things to happen. The first one is that the game will be drawn to 16-bit floating point render targets, allowing pixels to go above 1.0 in brightness. The second is that the game will be (with some guesswork) drawn in a linear colour space.
+Switching this on causes two things to happen. The first one is that the game will be drawn to 16-bit floating point render targets, allowing pixels to go above 1.0 in brightness. The second is that the game will be (with some guesswork) drawn in a linear colour space. However for correct results any normal mapped surfaces *must* be drawn using custom materials.
 
 This is mostly here so PBR materials can be drawn correctly and for future extensions. Switching it on does come at a slight performance cost and does produce visually different results. (Whether or not it looks better or not for your mod is something for you to decide.)
 
@@ -195,28 +200,39 @@ contribute their channel's final color. By default each channel is made up using
 #### Post Processing.Color Grading.HSV Adjustments
 Adjust the colors in HSV space. The `Hue` adjustment will be added in while the `Saturation` and `Value` adjustments will be multiplied in.
 
-### Post Processing.Color Grading.Filmic Tonemapping
-Shader Patch comes with the ability to render the game to floating point render targets, in a linear color space and some custom rendertypes (PBR ones) even require it to be. Since this is also makes it possible for some **very** bright surfaces to find their way into the scene Shader Patch obviously has a tonemapper that can be used to reign everything in for display.
+### Post Processing.Tonemapping
+Shader Patch comes with the ability to render the game to floating point render targets, in a linear color space and some custom rendertypes (PBR ones) even require it to be. Even when this feature is disable the Effects System does it's post processing in a linear color space using floating point textures. 
 
-SP uses John Hable's [one](filmicworlds.com/blog/filmic-tonemapping-with-piecewise-power-curves/) that is designed to be easy for artists to work with. In the future I'd like to provide more tonemapping operators for modders to select from but for now this sounded like a good option to me. As I actually know very little about the intricacies of HDR rendering most of the following is just going to be following off John Hable's information. (And for better descriptions of everything it's probably better to check out `User Params` section of his blog post linked above.)
+Both these things possible for some **very** bright surfaces to find their way into the scene Shader Patch provides several tonemapping options that can be used to reign everything in for display.
 
-#### Post Processing.Color Grading.Filmic Tonemapping.Curve Preview Range
+#### Post Processing.Tonemapping.Tonemapper
+Select the tonemapper to use. The options are below. Expirement around and pick the one that is best for your map, although if in doubt ACES is a good simple option used by many modern games.
+
+- [John Hable's 2017 Filmic Tonemapper](http://filmicworlds.com/blog/filmic-tonemapping-with-piecewise-power-curves/)
+- ACES Tonemapper
+- [Jim Hejl's 2015 Filmic Tonemapper](https://twitter.com/jimhejl/status/633777619998130176) 
+- Reinhard's Basic Tonemapper (v / (1 + v)) 
+
+#### Post Processing.Tonemapping.Curve Preview Range
 Sets the range of input values for the curve preview.
 
-#### Post Processing.Color Grading.Filmic Tonemapping.Toe Strength
+#### Post Processing.Tonemapping.Filmic.Toe Strength
 Controls the strength of the toe at the bottom of the curve.
 
-#### Post Processing.Color Grading.Filmic Tonemapping.Toe Length
+#### Post Processing.Tonemapping.Filmic.Toe Length
 Controls the length of the toe at the bottom of the curve. John Hable's recommends setting this to a constant value and using `Toe Strength` adjust the toe, but that doesn't mean you shouldn't play around with it. Just be aware of that. 
 
-#### Post Processing.Color Grading.Filmic Tonemapping.Shoulder Strength
+#### Post Processing.Tonemapping.Filmic.Shoulder Strength
 Controls where the shoulder curve starts.
 
-#### Post Processing.Color Grading.Filmic Tonemapping.Shoulder Length
+#### Post Processing.Tonemapping.Filmic.Shoulder Length
 Controls how many F-stops to add into the dynamic range of the curve.
 
-#### Post Processing.Color Grading.Filmic Tonemapping.Shoulder Angle
+#### Post Processing.Tonemapping.Filmic.Shoulder Angle
 Controls how much overshoot to add to the shoulder, the more overshoot the steeper the angle of the curve.
+
+#### Post Processing.Tonemapping.Filmic Heji 2015.Whitepoint
+The whitepoint for the Filmic Heji 2015 tonemapper.
 
 ### Post Processing.Bloom
 Effect that causes bright pixels to bleed into their neighbours. Effectively a nicer 
@@ -311,17 +327,3 @@ off, while a value of `1.0` will make each color channel completely independent.
 #### Post Processing.Film Grain.Luma Amount
 Controls the overall luminance of the Film Grain. Lower values will cause the Film 
 Grain to primarily show up in brighter parts of the image. 
-
-### Soft Shadows
-An effect that performs a depth-based blur over the game's stencil shadows to produce 
-fake (as in not physically based) soft shadows. Although slightly expensive this effect 
-can produce reasonably convincing and nice looking soft shadows. It is off by default 
-but if soft shadows appeal to you then by all means switch it on.
-
-#### Soft Shadows.Enabled
-Whether the Soft Shadows effect is enabled or not.
-
-#### Soft Shadows.Radius Scale
-Set scale of the disc used to collect blur samples. Higher values produce softer 
-looking shadows but too high values can start to produce artifacts, lower values give 
-smaller, more sharp looking penumbras.
