@@ -5,9 +5,8 @@
    * [Uncompressed](#uncompressed)
    * [sRGB](#srgb)
    * [PremultiplyAlpha](#premultiplyalpha)
-   * [WrapMode](#wrapmode)
-   * [Filter](#filter)
    * [CompressionFormat](#compressionformat)
+   * [PairedImage](#pairedimage)
 
 ## Intro
 When using custom materials Shader Patch has no way identifying normal textures used by the game. This is problematic if we want to pass more than just a detail texture to a shader. Furthermore the tool for baking textures for use by the game is severely dated; having support for support for only basic TGA images and block compression that produces obvious visual artifacts.
@@ -15,27 +14,20 @@ When using custom materials Shader Patch has no way identifying normal textures 
 To solve these problems Shader Patch comes with it's own version of texturemunge. In short it,
 
 * Wraps textures up into a format for consumption by SP.
-* Supports processing TGA, PNG and HDR images.
-* High quality texture compression powered by [CompressonatorLib](https://github.com/GPUOpen-Tools/Compressonator/).
+* Supports processing `.tga`, `.png`, `.exr` and `.dds` images.
 
 ## Texture Config Files
 To determine which images to munge into textures the Shader Patch's tool searches for YAML files of the form `name.*.tex`. (Where * is replaced with the image container extension, such as `png`.) When it finds one it munges it, searching for `name.*` to use as the input image. 
 
 As an example texture config files look like this. 
 ```yml
-Type: "basic"
+Type: image
 
 Uncompressed: no
 
 sRGB: yes
 
 PremultiplyAlpha: no
-
-WrapMode: "repeat"
-
-Filter: "anioscoptic"
-
-CompressionFormat: "BC1"
 ```
 
 Below is documentation on what each of those options does.
@@ -45,8 +37,11 @@ Controls the type of the texture, potentially causing unique handling of certain
 
 | Type | Description |
 | ---- | ----------- |
-| `basic` | Normal texture type, does nothing. |
-| `roughness` | Indicates that the input file is a Roughness Map and that it should be converted to a Metallic-Roughness Map. This is done by shifting the red channel of the input file into the green channel and setting the entire red channel to 0. |
+| `image` | Basic texture type, does nothing. |
+| `roughness` | Indicates that the input file is a Roughness Map and that it should be converted to a Metallic-Roughness Map. This is done by shifting the red channel of the input file into the green channel and setting the entire red channel to 0. If [PairedImage](#pairedimage) is specified it is interpreted as a normal map that is used to apply specular AA to the roughness map. |
+| `metellicroughness` | Indicates that the input file is a Metellic-Roughness Map. If [PairedImage](#pairedimage) is specified it is interpreted as a normal map that is used to apply specular AA to the roughness map. |
+| `normalmap` | Indicates that the texture is a normal map and that it should receive special processing to preserve the normals during mip generation. |
+| `passthrough` | Indicates that no processing should attempted to be done on the texture and it should be passed through to Shader Patch as is. This is intended for use with `.dds` files. |
 
 ### Uncompressed
 A boolean value indicating whether to compress the texture or not. On false the texture will be compressed, on true the texture will be left uncompressed. This is named "Uncompressed" so that the default option is well defined as using compression. 
@@ -71,39 +66,21 @@ If you're unsure what sRGB is and what to set this then refer to the table below
 ### PremultiplyAlpha
 A boolean value indicating whether to convert the input image to premultiplied alpha or not. The correct value for this depends on the target rendertype of the material using this texture. If the material transparent textures to have premultiplied alpha then this should be `yes` else it should be `no`. If the input texture has no alpha channel it should always be `no`.
 
-### WrapMode
-**Important**: Samplers and texture are planned to be decoupled in the next version and as such this setting will be removed and replaced with material sampling controls instead of per-texture controls.
-
-A string selecting the wrap mode to use when sampling the texture. The following values are valid.
-
-| Mode | Description |
-| --- | ------- |
-| clamp | UV coordinates will be clamped to [0,1]. |
-| repeat | UV coordinates outside the range [0,1] will wrap around, causing the texture to repeat. |
-| mirror | UV coordinates outside the range [0,1] will cause the texture to mirror at each [0,1] interval. |
-
-### Filter
-**Important**: Samplers and texture are planned to be decoupled in the next version and as such this setting will be removed and replaced with material sampling controls instead of per-texture controls.
-
-The filter to use when sampling the texture.
-
-| Mode | Description |
-| ---- | ------ |
-| point | Texels will be sampled using point filtering. That is no filtering and just picking the closest texel, Minecraft uses this texture filtering. |
-| linear | Texels will be sampled by mixing the texels nearest the sample point. |
-| anioscoptic | Like `linear` but does black magic (involving taking more samples) to make textures clearer at high angles. In general this should be your default choice, as end users can control the performance impact of AF or even switch it off entirely and the visual improvement is hard to pass up. |
-
 ### CompressionFormat
 The compression format to use. Below is an overview of each one supported and what to use it for. (For a more in depth look see [here](http://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/).)
 
 | Name | Type | Size | Use For |
 | ---- | ---- | ---- | ------- |
-| BC1 | RGB (with 1-bit alpha) |  0.5 bytes/px | colour maps for opaque objects, colour maps for hard edged objects |
-| BC3 | RGBA | 1 byte/px | colour maps for transparent objects |
 | BC4 | Greyscale | 0.5 byte/px | greyscale maps, ao map, height map, etc |
-| ATI2 | RG | 1 byte/px | normal map, metallic-roughness map |
+| BC5 | RG | 1 byte/px | normal map, metallic-roughness map |
+| BC6H_UF16 | RGB | 1 byte/px | HDR data |
+| BC7 | RGB | 1 byte/px | color maps |
+| BC7_ALPHA | RGBA | 1 byte/px | color maps with alpha, normal maps with alpha, etc|
 
 In general just referencing the above table should be all you need to do to get great results when writing your texture config files.
+
+### PairedImage
+Specifies the filename (including extension) of a paired image. The image should be in the same folder as the `.tex` file. The exact meaning of this depends on the texture type.
 
 ## Munger
 In general you shouldn't have to worry about the actual tool itself and can instead focus on the config files. But if you find yourself in the need of writing a script to call it or feel the urge to invoke it directly this section contains documentation on `sp_texture_munge.exe`'s command arguments.
