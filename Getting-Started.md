@@ -19,14 +19,34 @@ First things first, install the tools check out [this](https://github.com/SleepK
 ### Handle Shader Patch Loading
 If you followed the integration instructions correctly you should now be getting two `.lvl` files output for your world/side, one for you to load when Shader Patch isn't present (or custom materials are disabled by the user) and one for you to load when Shader Patch is present.
 
-When Shader Patch is installed and the custom materials are enabled it creates the empty file `data\shaderpatch\materials_enabled`. That means picking which `.lvl` to load is as simple as replacing your normal `ReadDataFile` call with this.
+When Shader Patch is installed it exposes a small Lua API that let's mods test for it's presence. The API can be loaded by doing the following.
 
 ```lua
-if (ScriptCB_IsFileExist("..\\shaderpatch\\installed") == 1) then
+ReadDataFile("shader_patch_api.script")
+ScriptCB_DoFile("shader_patch_api")
+```
+
+These two lines will produce warnings in your `bfront2.log` but will not crash the game if SP is not installed. After that you can test if SP is installed and it's current version of SP is compatible with version you're developing for by doing this.
+
+```lua
+local useShaderPatch = gSP_Installed and SP_TestVersion(1, 0, 0)
+```
+
+`gSP_Installed` is a global variable that will be `true` when SP is installed and `nil` when it isn't. The function `SP_TestVersion` is of the form `SP_TestVersion(major, minor, patch)`. 
+
+The first argument is the major version of SP your mod targets. 
+The second argument is the minor version of SP your mod targets.
+The third argument is the patch version of SP your mod targets.
+
+Shader Patch's releases follow the form `v(major).(minor).(patch)` and you should supply `SP_TestVersion` with the values from the release you're using.
+
+Anyway after you've assigned `useShaderPatch` you can wrap `ReadDataFile` calls like so.
+```
+if useShaderPatch then
    -- Note the addition of 'SP\\'.
-   ReadDataFile("dc:MOD\\SP\\MOD.lvl", "PBR_conquest")
+   ReadDataFile("dc:MOD\\SP\\MOD.lvl", "MOD_conquest")
 else
-   ReadDataFile("dc:MOD\\MOD.lvl", "PBR_conquest")
+   ReadDataFile("dc:MOD\\MOD.lvl", "MOD_conquest")
 end
 ```
 
