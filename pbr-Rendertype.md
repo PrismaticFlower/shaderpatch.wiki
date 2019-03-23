@@ -16,7 +16,7 @@ Since they are mostly used for conveying lighting information `pbr` materials al
 | `BaseColor` | Base colour multiplier. | `vec3` | |
 | `Metallicness` | Metallicness factor. | `scaler` | In the case of `pbr.basic` it is the only Metallicness value. |
 | `Roughness` | Roughness factor. | `scaler` | In the case of `pbr.basic` it is the only Roughness value. |
-| `AOStrength` | AO multiplier. | `scaler` | Value will be multiplied with AO map to lighten or darken shadowing. |
+| `AOStrength` | AO multiplier. | `scaler` | Value determines the strength of AO map. Higher values cause more darkening. |
 | `EmissivePower` | Emission power. | `scaler` | Value determining how much to increase or decrease the brightness of emissive textures. `0.0` is no change. |
 
 ### Texture Properties
@@ -27,5 +27,4 @@ Since they are mostly used for conveying lighting information `pbr` materials al
 | `NormalMap` | Specifies the tangent space normal map. | yes | yes | yes |
 | `MetallicRoughnessMap` | Specifies the metallic-roughness map. Metallic Map in red channels and Roughness Map in green channel. | yes | no | yes |
 | `AOMap` | Specifies the ambient occlusion map. | yes | yes | yes |
-| `LightMap` | Specifies the light map. | no | no | no |
 | `EmissiveMap` | Specifies the emissive map. | no | no | yes |
