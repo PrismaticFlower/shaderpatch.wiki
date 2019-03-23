@@ -46,15 +46,11 @@ Onto to the fun part now. First let's move `rep_inf_clonecommander_cape.tga` (an
 So let's start by making a new file in `textures/` called `rep_inf_clonecommander_cape.tga.tex`. Then we want to copy this into it.
 
 ```yml
-Type: "basic"
+Type: image
 
 sRGB: no
 PremultiplyAlpha: no
-CompressionFormat: "BC1"
-
-# Settings that are needed in v0.9.* but will be removed in v0.10.*.
-WrapMode: "repeat"
-Filter: "anioscoptic"
+CompressionFormat: BC7
 ```
 
 You can learn more about texture definitions over [here](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Textures) but there are two important things we're doing here. 
@@ -66,18 +62,14 @@ Then because we don't have an alpha channel we set `PremultiplyAlpha` to false a
 Now remember the normal map from the top of the post? Download it, put it in `textures/` and make sure it is called `rep_inf_clonecommander_cape_normalmap.png`. Then once again make a new file in `textures/` named `rep_inf_clonecommander_cape_normalmap.png.tex` and put the following in it.
 
 ```yml
-Type: "basic"
+Type: normalmap
 
 sRGB: no
 PremultiplyAlpha: no
-CompressionFormat: "BC3"
-
-# Settings that are needed in v0.9.* but will be removed in v0.10.*.
-WrapMode: "repeat"
-Filter: "anioscoptic"
+CompressionFormat: BC7_ALPHA
 ```
 
-Again there are some things I want to draw attention to here. First `sRGB` is once again set to no because normal maps are **never** sRGB encoded. Next `PremultiplyAlpha` is set to no because although our normal map has an alpha channel it contains the specular gloss map and premultiplying that would be an error. (And premultiplying alpha with a normal map would be a significant error in any event.) The `CompressionFormat` we've chosen is "BC3" as it let's us have a high quality alpha channel in our image. If this normal map didn't have a gloss map we would likely want to choose "ATI2" as our `CompressionFormat` as it would let us get a bit more quality out of our compression at no increase in storage costs over "BC3".
+Again there are some things I want to draw attention to here. First `sRGB` is once again set to no because normal maps are **never** sRGB encoded. Next `PremultiplyAlpha` is set to no because although our normal map has an alpha channel it contains the specular gloss map and premultiplying that would be an error. (And premultiplying alpha with a normal map would be a significant error in any event.) The `CompressionFormat` we've chosen is "BC3" as it let's us have a high quality alpha channel in our image. If this normal map didn't have a gloss map we would likely want to choose BC5 as our `CompressionFormat` as it would let us get a bit more quality out of our compression at no increase in storage costs over BC7_ALPHA.
 
 And we're done setting up our textures. Hopefully that was fairly easy to understand and follow.
 
@@ -85,13 +77,13 @@ And we're done setting up our textures. Hopefully that was fairly easy to unders
 One last step before we can get to testing our material. In `materials/` make a file called `rep_inf_clonecommander_cape.mtrl` and fill it with this.
 
 ```yml
-RenderType: "normal_ext.specular" 
+RenderType: normal_ext.specular.dynamic
 
 Material:
    DiffuseColor:  [1.0, 1.0, 1.0]
    SpecularColor: [1.0, 1.0, 1.0]
    
-   SpecularExponent: 32.0
+   SpecularExponent: 64.0
    GlossMapWeight: 1.0
 
 Flags:
@@ -102,15 +94,11 @@ Flags:
    Unlit: no
    
 Textures:
-   DiffuseMap: "rep_inf_clonecommander_cape"   
-   NormalMap: "rep_inf_clonecommander_cape_normalmap"
-   
-   # If we were using a normal_ext.*.detail RenderType we would also have
-   # DetailMap: "some_detail_texture"
-   # DetailNormalMap: "some_detail_normal_map"
+   DiffuseMap: rep_inf_clonecommander_cape
+   NormalMap: rep_inf_clonecommander_cape_normalmap
 ```
 
-There are a few things to break down here. First we set the `RenderType`, we're going to be using the [normal_ext](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Rendertype) family of rendertypes. Specifically `normal_ext.specular` which gives us the normal map and specular lighting we're after. If you want examples on the [pbr](https://github.com/SleepKiller/shaderpatch/wiki/pbr-Rendertype) family of rendertypes check out the [Materials & Effects Reference Map](https://github.com/SleepKiller/shaderpatch/wiki/Materials-&-Effects-Reference-Map).
+There are a few things to break down here. First we set the `RenderType`, we're going to be using the [normal_ext](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Rendertype) family of rendertypes. Specifically `normal_ext.specular.dynamic` which gives us the normal map, specular lighting and it'll generate the tangent vectors we need for normalmapping dynamically. If we were applying the material to regular geometry we'd use `normal_ext.specular`. If you want examples on the [pbr](https://github.com/SleepKiller/shaderpatch/wiki/pbr-Rendertype) family of rendertypes check out the [Materials & Effects Reference Map](https://github.com/SleepKiller/shaderpatch/wiki/Materials-&-Effects-Reference-Map).
 
 Next we define the `Material` properties, most of these should be self explanatory. And you can check out descriptions of them over [here](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Rendertype#material-properties).
 
@@ -121,6 +109,16 @@ The `Flags` are interesting. These aren't actually passed to Shader Patch and in
 ## Lua Changes
 Finally before we test we just need to edit our map's Lua script to load the Shader Patch version of the lvl when Shader Patch is installed and load the normal lvl when it isn't.
 
+First at the top of our mission script we want to add the following code snippet.
+```lua
+-- Load the Shader Patch API
+ReadDataFile("shader_patch_api.script")
+ScriptCB_DoFile("shader_patch_api")
+
+-- Check if Shader Patch is installed and if it is test the version.
+local useShaderPatch = gSP_Installed and SP_TestVersion(1, 0, 0)
+```
+
 So say in the case of our example we had the following line in our map's script to load
 up our custom clone commander.
 ```lua
@@ -130,7 +128,7 @@ ReadDataFile("dc:SIDE\\rep.lvl;rep_inf_ep3_officer")
 We would want to change it to this.
 ```lua
 -- First we test to se if Shader Patch is installed.
-if (ScriptCB_IsFileExist("..\\shaderpatch\\installed") == 1) then
+if useShaderPatch then
    -- If it is we load the Shader Patch version of our side.
    -- Note the addition of 'SP\\'.
    ReadDataFile("dc:SIDE\\SP\\rep.lvl;rep_inf_ep3_officer")
@@ -149,5 +147,3 @@ reader. This should suffice to hit the ground running with Shader Patch's Custom
 Finally we get to do the exciting thing and test the material! In our case I would say it's fine demonstration of Custom Materials, it may not convince you to run out and apply specular to the clone commander in your mod but it gets the point across.
 
 ![Shiny Shiny](http://u.cubeupload.com/SleepKiller/689StarWarsBattlefrontI.png)
-
-[Source Files from the Tutorial](https://www.dropbox.com/s/shozrhmm89u87rw/rep.7z?dl=0)
