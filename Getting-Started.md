@@ -41,7 +41,7 @@ The third argument is the patch version of SP your mod targets.
 Shader Patch's releases follow the form `v(major).(minor).(patch)` and you should supply `SP_TestVersion` with the values from the release you're using.
 
 Anyway after you've assigned `useShaderPatch` you can wrap `ReadDataFile` calls like so.
-```
+```lua
 if useShaderPatch then
    -- Note the addition of 'SP\\'.
    ReadDataFile("dc:MOD\\SP\\MOD.lvl", "MOD_conquest")
