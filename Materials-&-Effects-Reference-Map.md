@@ -1,4 +1,7 @@
 ### Mygeeto: War-Torn City - with Shader Patch Materials and Effects
+
+**  **Not Yet Updated For `v1.0`** **
+
 Reference map demonstrating usage of the Effects System and custom Materials. The entire map has been converted to use custom materials and every effect Shader Patch currently offers to modders is active. Bloom, Film Grain, Soft Shadows, the works. I've tried to give the map some sense of art direction but obviously I don't claim it to be better than the stock map, this is just to act as a reference for interested modders. I'll try to update it whenever I add something new of interest to SP. 
 
 Since every prop making up the map has been updated to use Shader Patch's PBR materials. This 
