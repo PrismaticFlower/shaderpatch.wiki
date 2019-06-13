@@ -74,9 +74,9 @@ Texture can also be set to special "builtin" textures that SP provides itself an
 
 | Name | Description |
 | ---- | ----------- |
-| `$null_ao` | A completely white 4x4 texture that can be used when a rendertype requires a AO map but the material has none. |
-| `$null_normalmap` | A 4x4 normal map that always points directly away from the surface. (Ie has the color R = 0.5, G = 0.5, B = 1.0). |
-| `$null_detailmap` | A 4x4 detail map that doesn't add in any detail. (Ie has the color R = 0.5, G = 0.5, B = 0.5). |
+| `$null_ao` | A completely white 1x1 texture that can be used when a rendertype requires a AO map but the material has none. |
+| `$null_normalmap` | A 1x1 normal map that always points directly away from the surface. (Ie has the color R = 0.5, G = 0.5, B = 1.0). |
+| `$null_detailmap` | A 1x1 detail map that doesn't add in any detail. (Ie has the color R = 0.5, G = 0.5, B = 0.5). |
 
 ## Munger
 In general you shouldn't have to worry about the actual tool itself and can instead focus on the material files. But if you find yourself in the need of writing a script to call it or feel the urge to invoke it directly this section contains documentation on `material_munge.exe`'s command arguments.
