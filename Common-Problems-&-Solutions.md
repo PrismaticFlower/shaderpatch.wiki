@@ -1,9 +1,10 @@
-#### When I load a map, everything in the world is black!
+#### I can't change resolutions!/I can only select between 800x600 and 1024x768!
+First thing to know is that once you've loaded a map Shader Patch will automatically set the resolution of the game to  that of your desktop.
 
-This is most likely being caused by Shader Patch not actually being loaded. Shader Patch has two main components, the `dinput8.dll` which handles hooking Direct3D and performing supporting actions. It also has a custom `core.lvl` containing new shaders for the game, these shaders are dependent on information supplied by the Direct3D hook. Without it they're unable to calculate lighting for the game correctly, resulting in the world being black.
+This behavior while perhaps surprising is intentional. The reason is because SP currently does not support display mode changing and instead provides you with two settings in the user config `Screen Percent` and `Treat 800x600 As Interface` to give you control of the game's resolution.
 
-There are currently two known causes for this, the first is that Shader Patch is not installed correctly. Go to your game install and verify that `dinput8.dll` is in the same folder as `battlefrontii.exe`. If it isn't you have a bad install and need to reinstall.
+The first one `Screen Percent` is the percentage of your desktop's resolution that the game will take up. Setting it to 100 gives you fullscreen while any value lower gives you windowed mode (useful if you're testing or working on mods).
 
-The second is that you have compatibility settings for Star Wars Battlefront II interfering with hooking Direct3D. Some compatibility settings override which `dinput8.dll` to load, when this happens Windows loads the compatibility one instead of Shader Patch's one. To fix this right click on `battlefrontii.exe`, go to properties and make sure no OS compatibility mode is set and no DPI scaling compatibility setting is set.
+The second one `Treat 800x600 As Interface` is what causes the game to start out in a window and return to one if you ever go back to the main menu. It can be set to no in order to have the game always start out fullscreen.
 
-![](http://i.cubeupload.com/L6aemk.png)
+Proper support for display mode changing and custom resolutions may come in the future. (If you want it sooner rather than later then let me know, I often prioritize features based on demand.)
