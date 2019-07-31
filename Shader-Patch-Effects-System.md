@@ -1,6 +1,7 @@
 # Contents
 * [Intro](#intro)
 * [Getting Started](#getting-started)
+  * [Custom Materials and Embedded Configs](#custom-materials-and-embedded-configs)
   * [Saving Config for Direct Use](#saving-config-for-direct-use)
     * [Direct Use and Per World Configs](#direct-use-and-per-world-configs)
 * [Individual Effect Documentation](#individual-effect-documentation)
@@ -61,6 +62,30 @@ To get started we'll dive straight into the fun part. Fire up SWBFII and launch 
 The first thing you're interested in is the window named **Effects**. This window has all the modder controls for the effects system. It's important to note that any changes made under the **Control** tab require the Direct3D device to be reset, which can be done by pressing **Reset Device & Apply** under the **User Config** window.
 
 To enable the Effects System simply check the **Enable Effects** box and reset the device. After you've done that you can start fiddling around with the controls under the other tabs. Any changes made under the other tabs do not require the device to be reset and will adjust immediately; it is very much intended to be a seamless What You See Is What You Get experience.
+
+### Custom Materials and Embedded Configs
+Effects configs can be embedded inside worlds, so that when the world is loaded the config will automatically be used until the end of the map.
+
+Assuming you've [integrated](https://github.com/SleepKiller/shaderpatch/wiki/Integrating-Tools) the SP tools into your world embedding a config is straightforward. The first thing you need is for world to have a regular `MAP.fx` file, it can be empty, but the existence of the file is important. Next you just need use the [Devloper Screen](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Developer-Screen) to save out your config under the name `MAP.spfx` and this is important it must be in the same folder as `MAP.fx`. After that you're done! Whenever the SP version of your map is loaded it should now include your config.
+
+Now for a couple of gotchas. If you're map didn't already have `MAP.fx` it's possible you'll also need to add a reference to it in `MAP.req`. This just looks like this.
+```
+	REQN
+	{
+		"envfx"
+		"MAP"
+	}
+```
+
+Secondly on maps with water it quite common to copy-paste the water config from a stock map into `MAP.fx`. If you do this then you'll possibly need to find this line in the config.
+
+```
+WaterSplashColor((192, 192, 192,255);
+// And change it to this.
+WaterSplashColor(192, 192, 192,255);
+```
+
+This is because the parser for `.fx` files in `spfx_munge` is more primitive and less forgiving than Pandemic's and the double `(` will trip it up.
 
 ### Saving Config for Direct Use 
 Integrating SP's mungers to your toolchain and outputting a separate `.lvl` to just use the Effects System is likely overkill and something most people don't need to do. To just use the Effects System by itself all we need to is save out the munged config and load it up explicitly from our Lua script.
