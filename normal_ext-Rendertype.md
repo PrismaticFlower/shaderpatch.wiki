@@ -24,25 +24,111 @@ All rendertypes with a `SpecularExponent` of `64.0` should aim to simply be fast
 | `normal_ext-tessellated.smoothed.displacement mapped.specular.dynamic` | Same as `normal_ext.specular.dynamic` with tessellation smoothing and displacement mapping enabled. See [Tessellation Notes](#tessellation-notes) |
 
 ### Material Properties
-| Property | Type | Notes |
-| -------- | ---- | ----- |
-| `DiffuseColor` | `vec3` | Set the diffuse color to be multiplied with the diffuse map. |
-| `SpecularColor` |  `vec3` | Set the specular color for the material. Has the same effect as the game's specular color parameter. |
-| `SpecularExponent` | `float` | Set the specular exponent for the material. The game's default specular exponent is roughly `64.0, so when in doubt use that. |
-| `GlossMapWeight` | `float` | Set the weight of the gloss map to a value between `0.0` and `1.0`. A value of `1.0` indicates to use the gloss map while a value of `0.0` indicates to not use the gloss map and have the specular be at full intensity across the surface. Any other value mixes between full intensity and the intensity specified by the gloss map. When in doubt set this to `1.0`. |
-| `UseParallaxOcclusionMapping` |  `bool` | Enable or disable the use of [Parallax Occlusion Mapping](#parallax-occlusion-mapping). |
-| `HeightScale` | `float` | Height scale for parallax occlusion mapping. |
-| `UseDetailMaps` | `bool` | Enable or disable the use of detail maps. See the textures `DetailMap` and `DetailNormalMap`. |
-| `DetailTextureScale` | `float` | Sets the scale for the detail textures. The model's texture coordinates will be multiplied by this before sampling the texture. Higher values will tile the texture more. |
-| `UseOverlayMaps` | `bool` | Enable or disable the use of overlay maps, which can be used to give an illusion of greater depth when using parallax occlusion mapping. Use cases include overlaying things like leaves or wires over top a material. See the textures `OverlayDiffuseMap` and `OverlayNormalMap`. |
-| `OverlayTextureScale` | `float` | Same as `DetailTextureScale` but for the overlay textures. |
-| `UseEmissiveMap` | `bool` | Enable or disable the use of an emissive map. It'll be added overtop of the underlying material, letting you easily and selectively add glow to a surface. See the texture `EmissiveMap`. |
-| `EmissiveTextureScale` | `float` | Same as `DetailTextureScale` but for the emissive texture. |
-| `EmissivePower` | `float` | Value determining how much to increase or decrease the brightness of emissive textures. 0.0 is no change. |
-| `DisplacementScale` | `float` | Amount to scale the displacement map's value by when performing displacement mapping using tessellation. | 
-| `DisplacementOffset` | `float` | Offset added to the displacement map's value by when performing displacement mapping using tessellation. | 
-| `TessellationDetail` | `float` | Amount of tessellation to perform when tessellation is enabled. Try a starting point of `64` or `128` and increase or decrease as needed. | 
-| `TessellationSmoothingAmount` | `float` | The amount to blend between the smoothed triangles positions and the the unsmoothed positions when performing tessellation smoothing. This must be a value in the range `0.0` to `1.0`, a value of a `1.0` is the default and indicates to fully use the smooth position. There is probably little point to editing this but it is here if you need to tweak it to stop tessellation seams showing up. |
+
+#### 
+
+#### DiffuseColor
+
+Type: `vec3`
+
+Set the diffuse color to be multiplied with the diffuse map.
+
+#### SpecularColor
+
+Type: `vec3`
+
+Set the specular color for the material. Has the same effect as the game's specular color parameter.
+
+#### SpecularExponent
+
+Type: `float`
+
+Set the specular exponent for the material. The game's default specular exponent is roughly `64.0, so when in doubt use that.
+
+#### GlossMapWeight
+
+Type: `float`
+
+Set the weight of the gloss map to a value between `0.0` and `1.0`. A value of `1.0` indicates to use the gloss map while a value of `0.0` indicates to not use the gloss map and have the specular be at full intensity across the surface. Any other value mixes between full intensity and the intensity specified by the gloss map. When in doubt set this to `1.0`.
+
+#### UseParallaxOcclusionMapping
+
+Type: `bool`
+
+Enable or disable the use of [Parallax Occlusion Mapping](#parallax-occlusion-mapping).
+
+#### HeightScale
+
+Type: `float`
+
+Height scale for parallax occlusion mapping.
+
+#### UseDetailMaps
+
+Type: `bool`
+
+Enable or disable the use of detail maps. See the textures `DetailMap` and `DetailNormalMap`.
+
+#### DetailTextureScale
+
+Type: `float`
+
+Sets the scale for the detail textures. The model's texture coordinates will be multiplied by this before sampling the texture. Higher values will tile the texture more.
+
+#### UseOverlayMaps
+
+Type: `bool`
+
+Enable or disable the use of overlay maps, which can be used to give an illusion of greater depth when using parallax occlusion mapping. Use cases include overlaying things like leaves or wires over top a material. See the textures `OverlayDiffuseMap` and `OverlayNormalMap`.
+
+#### OverlayTextureScale
+
+Type: `float`
+
+Same as `DetailTextureScale` but for the overlay textures.
+
+#### UseEmissiveMap
+
+Type: `bool`
+
+Enable or disable the use of an emissive map. It'll be added overtop of the underlying material, letting you easily and selectively add glow to a surface. See the texture `EmissiveMap`.
+
+#### EmissiveTextureScale
+
+Type: `float`
+
+Same as `DetailTextureScale` but for the emissive texture.
+
+#### EmissivePower
+
+Type: `float`
+
+Value determining how much to increase or decrease the brightness of emissive textures. 0.0 is no change.
+
+#### DisplacementScale
+
+Type: `float`
+
+Amount to scale the displacement map's value by when performing displacement mapping using tessellation. 
+
+#### DisplacementOffset
+
+Type: `float`
+
+Offset added to the displacement map's value by when performing displacement mapping using tessellation. 
+
+#### TessellationDetail
+
+Type: `float`
+
+Amount of tessellation to perform when tessellation is enabled. Try a starting point of `64` or `128` and increase or decrease as needed. 
+
+#### TessellationSmoothingAmount
+
+Type: `float`
+
+The amount to blend between the smoothed triangles positions and the the unsmoothed positions when performing tessellation smoothing. This must be a value in the range `0.0` to `1.0`, a value of a `1.0` is the default and indicates to fully use the smooth position. There is probably little point to editing this but it is here if you need to tweak it to stop tessellation seams showing up.
+
 
 ### Texture Properties
 
