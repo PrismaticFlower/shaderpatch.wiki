@@ -60,7 +60,6 @@ If you're unsure what sRGB is and what to set this then refer to the table below
 | AO Texture | Linear |
 | Height Texture | Linear |
 | Roughness/Metallicness Texture | Linear |
-| Height Texture | Linear |
 | Normalmap Texture | Linear |
 
 ### PremultiplyAlpha
