@@ -1,8 +1,9 @@
 # Contents
 * [Intro](#intro)
+* [Low Detail Handling](#low-detail-handling)
 
 ## Intro
-Terrain can also now have SP materials applied to it but because of the fact terrain isn't drawn in the same way as regular models the process for doing so is different.
+As of v1.1 terrain can also now have SP materials applied to it but because terrain isn't drawn in the same way as regular models the process for doing so is different.
 
 First instead of having `.mtrl` files each terrain has a single `.tmtrl` file. Next terrain materials can not share textures with other materials. (They can both use but the terrain will get it's own copy, more on this later.)
 
@@ -31,3 +32,10 @@ Texture types are also packed together to reduce memory requirements. (AO is pla
 Because I'm a ~~lazy~~ busy person I haven't had time to refactor out the texture processing in `sp_texture_munge` and make it usable in `material_munge` so instead of the usual texture compressor DirectXTex's GPU compressor is used. This will likely cause your GPU usage go up to close to 100%, there is nothing wrong with this obviously (unless something is **really** wrong with your PC) but I figured I'd leave a note about it so no one gets confused/surprised.
 
 After that the textures are saved. And then as a last step the material files to tie it all together are created for the terrain's models.
+
+## Low Detail Handling
+A low detail model for the far scene is also created for the terrain in addition to the normal ones. This is created by downsampling the terrain to 64x64 grids (or 65x65 points). This downsampled terrain then goes through most of the same processes as the regular terrain except it isn't sorted into segments. It is instead kept as a single model so that it can be drawn in a single draw call. 
+
+In theory this should have the least CPU impact on the game at the cost of some GPU overdraw in the far scene. It remains to be seen if this is a worthwhile trade off.
+
+Additionally the low detail terrain will use a separate (automatically generated) material that will have any parallax effects disabled for it and won't use height map based blending.  
