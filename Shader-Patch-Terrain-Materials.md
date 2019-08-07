@@ -1,0 +1,33 @@
+# Contents
+* [Intro](#intro)
+
+## Intro
+Terrain can also now have SP materials applied to it but because of the fact terrain isn't drawn in the same way as regular models the process for doing so is different.
+
+First instead of having `.mtrl` files each terrain has a single `.tmtrl` file. Next terrain materials can not share textures with other materials. (They can both use but the terrain will get it's own copy, more on this later.)
+
+When `material_munge` encounters `MAP.tmtrl` file it first loads `MAP.ter` from the same folder and also loads `MAP.terrain` (the munged version `MAP.ter`) from `_BUILD\Worlds\SPT\PC`.
+
+It will then generate new geometry for the terrain from `MAP.ter`. The old terrain geometry from the loaded `MAP.terrain` is discarded. (Note that this happens in memory, the original `MAP.terrain` on disk is never modified.)
+
+Then the terrain geometry's triangles are sorted into segments on an 8x8 grid. These segments are then sorted into models, one for every 48 segments. Using a defined max of 6 models, but obviously currently only 2 are used. These models are appended to SP's copy of `MAP.terrain`.
+
+Finally in order to make the new terrain models show up a world layer is also created and appended to `MAP.terrain`. This layer will define an object that references each of the terrain's models. Again up to a limit of 6. Each object will be unnamed and will use `com_inv_col_8` as it's class. (However despite using an object class explicitly for the purposes of providing collision none of the terrain objects have collision, the terrain collision comes from the original collision in `MAP.terrain`.)
+
+Once all that is done `MAP.terrain` is saved into `_BUILD\Worlds\SPT\PC_SP` for SP's `lvl_pack` to pickup and use instead of the game's regular terrain.
+
+Next the textures for the terrain will be assembled and packed together. The textures referenced in `MAP.tmtrl` must have `.*.tex` files so that they produce `.sptex` files in `_BUILD\Worlds\SPT\PC_SP` for this step. If they are only used by the terrain then setting `Uncompressed` and the seldom documented `NoMips` both to `yes` in the texture's `.tex` file can save you some time when munging.
+
+Each of the textures will be loaded and assembled arrays with the other textures. This let's the textures being used by the terrain be controlled at a primitive level instead of segment level and reduces GPU state changes while drawing. However it has the downside that all the textures must have the same resolution.
+
+If the texture resolutions do not match (or they are not a power of two) then the size of the largest one will be taken, rounded to the next largest power of two in each direction (1000x400 becomes 1024x512) and all the textures will be resized to that resolution automatically.
+
+Texture types are also packed together to reduce memory requirements. (AO is placed in the alpha channel of the diffuse texture for instance.) But the exact details of this are larger unimportant. But below is high level list of the resulting arrays.
+
+1. Color Maps + AO
+2. Normal Maps + Gloss (or MetallicRoughness)
+3. Height Maps
+
+Because I'm a ~~lazy~~ busy person I haven't had time to refactor out the texture processing in `sp_texture_munge` and make it usable in `material_munge` so instead of the usual texture compressor DirectXTex's GPU compressor is used. This will likely cause your GPU usage go up to close to 100%, there is nothing wrong with this obviously (unless something is **really** wrong with your PC) but I figured I'd leave a note about it so no one gets confused/surprised.
+
+After that the textures are saved. And then as a last step the material files to tie it all together are created for the terrain's models.
