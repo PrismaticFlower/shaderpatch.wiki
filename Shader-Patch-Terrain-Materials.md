@@ -13,6 +13,17 @@
     * [Config.Global.BaseColor](#ConfigGlobalBaseColor)
     * [Config.Global.BaseMetallicness](#ConfigGlobalBaseMetallicness)
     * [Config.Global.BaseRoughness](#ConfigGlobalBaseRoughness)
+  * [Config.Materials](#ConfigMaterials)
+    * [Config.Materials.HeightScale](#ConfigMaterialsHeightScale)
+    * [Config.Materials.SpecularExponent](#ConfigMaterialsSpecularExponent)
+    * [Config.Materials.AOMap](#ConfigMaterialsAOMap)
+    * [Config.Materials.HeightMap](#ConfigMaterialsHeightMap)
+    * [Config.Materials.NormalMap](#ConfigMaterialsNormalMap)
+    * [Config.Materials.DiffuseMap](#ConfigMaterialsDiffuseMap)
+    * [Config.Materials.GlossMap](#ConfigMaterialsGlossMap)
+    * [Config.Materials.AlbedoMap](#ConfigMaterialsAlbedoMap)
+    * [Config.Materials.MetallicRoughnessMap](#ConfigMaterialsMetallicRoughnessMap)
+* [Terrain Texture Builtins](#terrain-texture-builtins)
 * [Low Detail Handling](#low-detail-handling)
 * [Triangle Texture Selection](#triangle-texture-selection)
 * [Example Configs](#example-configs)
@@ -49,6 +60,7 @@ Because I'm a ~~lazy~~ busy person I haven't had time to refactor out the textur
 After that the textures are saved. And then as a last step the material files to tie it all together are created for the terrain's models.
 
 ## Config Files
+The format of `.tmtrl` files is similar to `.mtrl` but very much distinct. Like all modder facing configs in SP it is written in YAML. Below is the documentation for each key. Example config files can be found at the bottom of this page.
 
 ### Config.Global
 The `Global` section in the config contains settings that affect all the materials that make up the terrain.
@@ -91,6 +103,54 @@ Metallicness modifier, multiplied with the blended metallicness map value before
 
 #### Config.Global.BaseRoughness
 Roughness modifier, multiplied with the blended roughness map value before calculating lighting. Only applicable to `pbr` and defaults to `1.0`.
+
+### Config.Materials
+The `Materials` section in the config contains a listing for each material or "game texture" in the terrain. They do not have to be in order but each texture must have an entry. Even though they will be listed as "Config.Materials.*" all keys listed below for the individual entries and are thus really of the format "Config.Materials.texture_name.*".
+
+#### Config.Materials.HeightScale
+Height scale for parallax effects (if used). Defaults to `0.05`. 
+
+#### Config.Materials.SpecularExponent
+Specular exponent for `normal_ext`. Defaults to `64.0`. 
+
+#### Config.Materials.AOMap
+Texture name for ambient occlusion map.
+
+#### Config.Materials.HeightMap
+Texture name for height map. Used for parallax effects and blending between terrain textures.
+
+#### Config.Materials.NormalMap
+Texture name for normal map.
+
+#### Config.Materials.DiffuseMap
+Texture name for diffuse map. Only applicable for `normal_ext`.
+
+#### Config.Materials.GlossMap
+Texture name for gloss map. Only applicable for `normal_ext`.
+
+If you want to effectively disable specular lighting for this entry pass `$null_glossmap` here.
+
+#### Config.Materials.AlbedoMap
+Texture name for albedo map. Only applicable for `pbr`.
+
+#### Config.Materials.MetallicRoughnessMap
+Texture name for metallic roughness map. Only applicable for `pbr`.
+
+## Terrain Texture Builtins
+The texture assembler for terrain recognizes some of SP's [builtin](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Materials#builtin-textures) textures for materials and will handle them correctly. It also supports some additional ones that regular materials do not.
+
+
+| Name | Description |
+| ---- | ----------- |
+| `$null_normalmap` | A normal map that always points directly away from the surface |
+| `$null_ao` | An AO map that never occludes. |
+| `$null_aomap` | An AO map that never occludes. |
+| `$null_detailmap` | A linear texture with the value `0.5`. |
+| `$null_heightmap` | A linear texture with the value `0.5`. |
+| `$null_metallic_roughnessmap` | A texture with the value `1.0` in all channels, causing the metallicness and roughness parameters to always be the `BaseMetallicness` and `BaseRoughness` values. |
+| `$null_albedomap` | A white texture. |
+| `$null_diffusemap` | A white texture. |
+| `$null_glossmap` | A texture with the value of `0.0`, effectively removing all specular lighting from the material. |
 
 ## Low Detail Handling
 A low detail model for the far scene is also created for the terrain in addition to the normal ones. This is created by downsampling the terrain to 64x64 grids (or 65x65 points). This downsampled terrain then goes through most of the same processes as the regular terrain except it isn't sorted into segments. It is instead kept as a single model so that it can be drawn in a single draw call. 
