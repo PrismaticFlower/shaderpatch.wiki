@@ -1,3 +1,6 @@
+### My Test World
+You can find my (occasionally synced) test world [here](https://drive.google.com/open?id=1R5B80YJcENm23yhrUDrpy9YXFrV4vx3d). It contains examples for material configs, textures configs, effects configs and terrain configs.
+
 ### Mygeeto: War-Torn City - with Shader Patch Materials and Effects
 
 Reference map demonstrating usage of the Effects System and custom Materials. The entire map has been converted to use custom materials and every effect Shader Patch currently offers to modders in v1.0 is active. I've tried to give the map some sense of art direction but obviously I don't claim it to be better than the stock map, this is just to act as a reference for interested modders.
@@ -13,10 +16,3 @@ So long as you're using it in a mod that integrates Shader Patch you can use any
 
 - [**Built Map**](https://www.dropbox.com/s/84646l76c4w8wti/MPR.7z?dl=0)
 - [**Source Files**](https://www.dropbox.com/s/i4845uysfowsjga/data_MPR.7z?dl=0)
-
-### Screenshots
-
-![](http://u.cubeupload.com/SleepKiller/screenshot0000.png)
-![](http://u.cubeupload.com/SleepKiller/screenshot0001.png)
-![](http://u.cubeupload.com/SleepKiller/screenshot0002.png)
-![](http://u.cubeupload.com/SleepKiller/screenshot0003.png)
