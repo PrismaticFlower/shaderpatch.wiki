@@ -41,6 +41,7 @@ Controls the type of the texture, potentially causing unique handling of certain
 | `roughness` | Indicates that the input file is a Roughness Map and that it should be converted to a Metallic-Roughness Map. This is done by shifting the red channel of the input file into the green channel and setting the entire red channel to 0. If [PairedImage](#pairedimage) is specified it is interpreted as a normal map that is used to apply specular AA to the roughness map. |
 | `metellicroughness` | Indicates that the input file is a Metellic-Roughness Map. If [PairedImage](#pairedimage) is specified it is interpreted as a normal map that is used to apply specular AA to the roughness map. |
 | `normalmap` | Indicates that the texture is a normal map and that it should receive special processing to preserve the normals during mip generation. |
+| `cubemap` | Indicates the input texture is an unfolded 4x3 cubemap and that it should be folded into a cubemap. The layout for these textures is the same as stock cubemaps. |
 | `passthrough` | Indicates that no processing should attempted to be done on the texture and it should be passed through to Shader Patch as is. This is intended for use with `.dds` files. |
 
 ### Uncompressed
@@ -57,6 +58,7 @@ If you're unsure what sRGB is and what to set this then refer to the table below
 | ------------ | ------------ |
 | Diffuse/Albedo Texture | sRGB |
 | Emissive Texture | sRGB |
+| Envmap | sRGB |
 | AO Texture | Linear |
 | Height Texture | Linear |
 | Roughness/Metallicness Texture | Linear |
