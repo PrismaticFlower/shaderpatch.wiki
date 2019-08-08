@@ -164,7 +164,7 @@ Each triangle on the terrain can only blend between up to three textures at once
 
 But for those pesky times when you're seeing hard edges with your texture blending it probably pays to know how textures are selected. 
 
-First the texture weights of the three terrain points making up the terrain are fetched and then all the weights of all their neighboring points are fetched. The badly made illustration below shows this process for a hyopthetical triangle. Each black point is a point on the terrain being whose texture weights are being fetched. 
+First the texture weights of the three terrain points making up the terrain are fetched and then all the weights of all their neighboring points are fetched. The badly made illustration below shows this process for a hypothetical triangle. Each black point is a point on the terrain that texture weights are being fetched from. 
 
 [[/images/terrain_texture_selection.png|Points considered during selecting textures for a triangle.]]
 
