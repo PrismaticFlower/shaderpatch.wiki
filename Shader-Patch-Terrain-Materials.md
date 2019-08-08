@@ -1,7 +1,21 @@
 # Contents
 * [Intro](#intro)
+* [Config Files](#config-files)
+  * [Config.Global](#ConfigGlobal)
+    * [Config.Global.UseEnvironmentMapping](#ConfigGlobalUseEnvironmentMapping)
+    * [Config.Global.EnvironmentMap](#ConfigGlobalEnvironmentMap)
+    * [Config.Global.UseZEStaticLighting](#ConfigGlobalUseZEStaticLighting)
+    * [Config.Global.sRGBDiffuseMaps](#ConfigGlobalsRGBDiffuseMaps)
+    * [Config.Global.BumpMappingType](#ConfigGlobalBumpMappingType)
+    * [Config.Global.Rendertype](#ConfigGlobalRendertype)
+    * [Config.Global.DiffuseColor](#ConfigGlobalDiffuseColor)
+    * [Config.Global.SpecularColor](#ConfigGlobalSpecularColor)
+    * [Config.Global.BaseColor](#ConfigGlobalBaseColor)
+    * [Config.Global.BaseMetallicness](#ConfigGlobalBaseMetallicness)
+    * [Config.Global.BaseRoughness](#ConfigGlobalBaseRoughness)
 * [Low Detail Handling](#low-detail-handling)
 * [Triangle Texture Selection](#triangle-texture-selection)
+* [Example Configs](#example-configs)
 
 ## Intro
 As of v1.1 terrain can also now have SP materials applied to it but because terrain isn't drawn in the same way as regular models the process for doing so is different.
@@ -33,6 +47,50 @@ Texture types are also packed together to reduce memory requirements. (AO is pla
 Because I'm a ~~lazy~~ busy person I haven't had time to refactor out the texture processing in `sp_texture_munge` and make it usable in `material_munge` so instead of the usual texture compressor DirectXTex's GPU compressor is used. This will likely cause your GPU usage go up to close to 100%, there is nothing wrong with this obviously (unless something is **really** wrong with your PC) but I figured I'd leave a note about it so no one gets confused/surprised.
 
 After that the textures are saved. And then as a last step the material files to tie it all together are created for the terrain's models.
+
+## Config Files
+
+### Config.Global
+The `Global` section in the config contains settings that affect all the materials that make up the terrain.
+
+#### Config.Global.UseEnvironmentMapping
+Use an envmap for reflections on the terrain. Currently only supported for `normal_ext` terrain and defaults to `no`.
+
+#### Config.Global.EnvironmentMap
+The name of the texture to use as the environment map. The texture should be a cubemap and should have it's `sRGB` value set to `yes` if HDR rendering is being used.
+
+#### Config.Global.UseZEStaticLighting
+Use diffuse lighting baked in ZE editor and mark the terrain as statically lit. Defaults to `no`.
+
+#### Config.Global.sRGBDiffuseMaps
+Equivalent of `sRGB` value in `*.tex` files for terrain diffuse texture array. Only applicable to `normal_ext` and defaults to `yes`.
+
+#### Config.Global.BumpMappingType
+The type of bump mapping to use. Options are,
+
+- `Normal Mapping` - Simple normal mapping.
+- `Parallax Offset Mapping` - Parallax Mapping with Offset Limiting, can give the illusion of greater depth to the image at a fraction of the cost of `Parallax Occlusion Mapping`.
+- `Parallax Occlusion Mapping` - Parallax Occlusion Mapping, see [documentation](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Rendertype#parallax-occlusion-mapping) here.
+
+Defaults to `Parallax Offset Mapping`.
+
+#### Config.Global.Rendertype
+The rendertype to use for the terrain. Can be `normal_ext` or `pbr`. Defaults to `normal_ext`.
+
+#### Config.Global.DiffuseColor
+Diffuse color modifier, multiplied with the blended diffuse map color before calculating lighting. Only applicable to `normal_ext` and defaults to `[1.0, 1.0, 1.0]`.
+
+#### Config.Global.SpecularColor
+Specular color. Only applicable to `normal_ext` and defaults to `[1.0, 1.0, 1.0]`.
+
+#### Config.Global.BaseColor
+Base color modifier, multiplied with the blended albedo map color before calculating lighting. Only applicable to `pbr` and defaults to `[1.0, 1.0, 1.0]`.
+
+#### Config.Global.BaseMetallicness
+Metallicness modifier, multiplied with the blended metallicness map value before calculating lighting. Only applicable to `pbr` and defaults to `1.0`.
+
+#### Config.Global.BaseRoughness
+Roughness modifier, multiplied with the blended roughness map value before calculating lighting. Only applicable to `pbr` and defaults to `1.0`.
 
 ## Low Detail Handling
 A low detail model for the far scene is also created for the terrain in addition to the normal ones. This is created by downsampling the terrain to 64x64 grids (or 65x65 points). This downsampled terrain then goes through most of the same processes as the regular terrain except it isn't sorted into segments. It is instead kept as a single model so that it can be drawn in a single draw call. 
@@ -70,3 +128,92 @@ If we reduce the explanation down to one point and we had these weights in ZE fo
 - 3 - 0
 - 2 - 0
 - 1 - 255
+
+
+## Example Configs
+
+### normal_ext
+```yaml
+Global:
+   UseEnvironmentMapping: no
+   EnvironmentMap: cubemap
+   
+   UseZEStaticLighting: yes
+   
+   sRGBDiffuseMaps: yes
+   
+   BumpMappingType: Parallax Occlusion Mapping
+
+   Rendertype: normal_ext
+
+   DiffuseColor: [1.0, 1.0, 1.0]
+   
+   SpecularColor: [1.0, 1.0, 1.0]
+
+Materials:
+   Ground03_col:
+      DiffuseMap: Ground03_col
+      NormalMap: Ground03_nrm
+      GlossMap: Ground03_gloss
+      AOMap: $null_ao
+      HeightMap: Ground03_disp
+      HeightScale: 0.01
+      SpecularExponent: 32.0
+
+   Ground23_col:
+      DiffuseMap: Ground23_col
+      NormalMap: Ground23_nrm
+      GlossMap: Ground23_gloss
+      AOMap: Ground23_AO
+      HeightMap: Ground23_disp
+      HeightScale: 0.01
+      SpecularExponent: 96.0
+
+   Rocks05_col:
+      DiffuseMap: Rocks05_col
+      NormalMap: Rocks05_nrm
+      GlossMap: Rocks05_gloss
+      AOMap: Rocks05_AO
+      HeightMap: Rocks05_disp
+      HeightScale: 0.05
+      SpecularExponent: 64.0
+```
+
+
+### pbr
+```yaml
+Global:
+   BumpMappingType: Parallax Occlusion Mapping
+
+   Rendertype: pbr
+
+   BaseColor: [1.0, 1.0, 1.0]
+   BaseMetallicness: 0.0
+   BaseRoughness: 1.0
+   
+
+Materials:
+   Ground03_col:
+      AlbedoMap: Ground03_col
+      NormalMap: Ground03_nrm
+      MetallicRoughnessMap: Ground03_rgh
+      AOMap: $null_ao
+      HeightMap: Ground03_disp
+      HeightScale: 0.01
+
+   Ground23_col:
+      AlbedoMap: Ground23_col
+      NormalMap: Ground23_nrm
+      MetallicRoughnessMap: Ground23_rgh
+      AOMap: Ground23_AO
+      HeightMap: Ground23_disp
+      HeightScale: 0.01
+
+   Rocks05_col:
+      AlbedoMap: Rocks05_col
+      NormalMap: Rocks05_nrm
+      MetallicRoughnessMap: Rocks05_rgh
+      AOMap: Rocks05_AO
+      HeightMap: Rocks05_disp
+      HeightScale: 0.05
+```
