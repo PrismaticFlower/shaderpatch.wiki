@@ -1,6 +1,7 @@
 # Contents
 * [Intro](#intro)
 * [Low Detail Handling](#low-detail-handling)
+* [Triangle Texture Selection](#triangle-texture-selection)
 
 ## Intro
 As of v1.1 terrain can also now have SP materials applied to it but because terrain isn't drawn in the same way as regular models the process for doing so is different.
@@ -38,4 +39,34 @@ A low detail model for the far scene is also created for the terrain in addition
 
 In theory this should have the least CPU impact on the game at the cost of some GPU overdraw in the far scene. It remains to be seen if this is a worthwhile trade off.
 
-Additionally the low detail terrain will use a separate (automatically generated) material that will have any parallax effects disabled for it and won't use height map based blending.  
+Additionally the low detail terrain will use a separate (automatically generated) material that will have any parallax effects disabled for it and won't use height map based blending.
+
+## Triangle Texture Selection
+Each triangle on the terrain can only blend between up to three textures at once. The way this is done is intended to be intuitive and just give the right result. So in most cases you shouldn't have to worry about it. 
+
+But for those pesky times when you're seeing hard edges with your texture blending it probably pays to know how textures are selected. 
+
+First the texture weights of the three terrain points making up the terrain are fetched and then all the weights of all their neighboring points are fetched. The badly made illustration below shows this process for a hyopthetical triangle. Each black point is a point on the terrain being whose texture weights are being fetched. 
+
+[[/images/terrain_texture_selection.png|Points considered during selecting textures for a triangle.]]
+
+The textures to use are then selected by working down the texture weights from the top. The first texture to have non-zero weight across all the fetched points is selected as the first texture. Then the process repeats starting from the selected texture, the first texture to have non-zero weight across the points below it is chosen. Repeat one last time for the final texture.
+
+If we reduce the explanation down to one point and we had these weights in ZE for that point the textures in bold would be the ones chosen to be used
+
+- 16 - 0
+- **15 - 10**
+- 14 - 0
+- 13 - 0
+- 12 - 0
+- 11 - 0
+- **10 - 128**
+- **9 - 64**
+- 8 - 32
+- 7 - 0
+- 6 - 0
+- 5 - 20
+- 4 - 0
+- 3 - 0
+- 2 - 0
+- 1 - 255
