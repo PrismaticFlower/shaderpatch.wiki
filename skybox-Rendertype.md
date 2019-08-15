@@ -1,4 +1,4 @@
-A rendertype that let's you use easilly use skyboxes ingame. Should be applied to the sky dome model or equivalent. Can only be applied to `Unlit` models!
+A rendertype that let's you use easily use skyboxes ingame. Should be applied to the sky dome model or equivalent. Can only be applied to `Unlit` models!
 
 | Rendertype  | Description |
 | ----------- | ----------- |
