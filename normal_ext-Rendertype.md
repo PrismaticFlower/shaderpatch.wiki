@@ -87,6 +87,12 @@ Type: `float`
 
 Same as `DetailTextureScale` but for the overlay textures.
 
+#### UseAOMap
+
+Type: `bool`
+
+Enable or disable the use of an AO map. See the texture `AOMap`.
+
 #### UseEmissiveMap
 
 Type: `bool`
@@ -104,6 +110,19 @@ Same as `DetailTextureScale` but for the emissive texture.
 Type: `float`
 
 Value determining how much to increase or decrease the brightness of emissive textures. 0.0 is no change.
+
+
+#### UseEnvMap
+
+Type: `bool`
+
+Enable or disable the use of an environment map. Like stock environment maps it'll be affected by the gloss map and specular color. See the texture `EnvMap`.
+
+#### EnvMapVisibility
+
+Type: `float`
+
+An additional factor to affect the envrioment map's visibility. In the range [0.0001, 1.0], 1.0 is no change and lower numbers make the reflections less visible.
 
 #### DisplacementScale
 
@@ -129,6 +148,12 @@ Type: `float`
 
 The amount to blend between the smoothed triangles positions and the the unsmoothed positions when performing tessellation smoothing. This must be a value in the range `0.0` to `1.0`, a value of a `1.0` is the default and indicates to fully use the smooth position. There is probably little point to editing this but it is here if you need to tweak it to stop tessellation seams showing up.
 
+#### DynamicNormalSign
+
+Type: `float`
+
+The sign of normals of dynamic materials. (Only affects dynamic materials.) Foliage billboards can have their normals incorrectly flipped when used with custom materials, setting this to `-1.0` puts them around the right way. You should only use values of `-1.0` or `1.0` here, although material_munge will take enforce so it isn't something to worry about in practice.
+
 
 ### Texture Properties
 
@@ -150,6 +175,10 @@ The amount to blend between the smoothed triangles positions and the the unsmoot
 
 
 * `EmissiveMap` - The emissive map. Format Should be `BC7` or `BC6H_UF16`. If the material will be used with HDR rendering then `sRGB` should be `true` if the format is `BC7`, otherwise it should always be `false`.
+
+* `AOMap` - The AO map. Format Should be `BC4`.
+
+* `EnvMap` - The environment map. Format Should be `BC7` or `BC6H_UF16`. If the material will be used with HDR rendering then `sRGB` should be set to `yes` if the format is `BC7`.
 
 ### Dynamic Geoemtry Support
 The `dynamic` rendertypes are intended for use with dynamic geometry. This is Shader Patch's way of saying it's intended for use with cloth and foliage billboards. Both of which are fully capable of having custom materials applied to them but are not capable of having their tangent vectors generated beforehand at munge time (a requirement for normal mapping). 
