@@ -146,7 +146,7 @@ The texture assembler for terrain recognizes some of SP's [builtin](https://gith
 | `$null_ao` | An AO map that never occludes. |
 | `$null_aomap` | An AO map that never occludes. |
 | `$null_detailmap` | A linear texture with the value `0.5`. |
-| `$null_heightmap` | A linear texture with the value `0.5`. |
+| `$null_heightmap` | A linear texture with the value `1.0`. |
 | `$null_metallic_roughnessmap` | A texture with the value `1.0` in all channels, causing the metallicness and roughness parameters to always be the `BaseMetallicness` and `BaseRoughness` values. |
 | `$null_albedomap` | A white texture. |
 | `$null_diffusemap` | A white texture. |
