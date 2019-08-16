@@ -192,6 +192,8 @@ Multiple vertices can share the same texture coordinates but they can not be apa
 ### Parallax Occlusion Mapping
 Parallax occlusion mapping is a more sophisticated bump mapping method than normal mapping. It uses a height map to offset texture coordinates to give the illusion of depth. It can have some artifacts at sharp height transitions but in general is a very convincing effect, and it is a lot easier to use than tessellation based methods. 
 
+The specific algorithm used by Shader Patch displaces downwards from 1.0 in the height map.
+
 Blurry height maps tend to produce better results than sharp height maps. Also if you intend to apply this to a model that isn't just a flat plane for best results bake the normal map and height map from a high detail version of the same model.
 
 Parallax occlusion mapping is unavailable on tessellated rendertypes.
