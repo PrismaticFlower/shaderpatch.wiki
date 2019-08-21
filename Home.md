@@ -1,4 +1,4 @@
-Welcome to the swbfii-shaderpatch wiki!
+Welcome to the shaderpatch wiki!
 
 ### For Users
 
