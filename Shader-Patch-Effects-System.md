@@ -57,7 +57,7 @@ Shader Patch's so dubbed "Effects System" is a way modders can apply configurabl
 My hope is that modders will use it to fine tune the art of their mods in ways that the vanilla game is incapable of. Emphasis must also be placed on the fact that a mod using the Effects System will continue to work just fine on copies of the game that do not have Shader Patch installed. (Save the effects provided by SP obviously.)
 
 ## Getting Started
-To get started we'll dive straight into the fun part. Fire up SWBFII and launch the map you want to apply the Effects System over. Once ingame you'll need to open SP's [Devloper Screen](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Developer-Screen), the default key to do this is **\\**.
+To get started we'll dive straight into the fun part. Fire up SWBFII and launch the map you want to apply the Effects System over. Once ingame you'll need to open SP's [Devloper Screen](https://github.com/SleepKiller/shaderpatch/wiki/Developer-Screen), the default key to do this is **\\**.
 
 The first thing you're interested in is the window named **Effects**. This window has all the modder controls for the effects system. It's important to note that any changes made under the **Control** tab require the Direct3D device to be reset, which can be done by pressing **Reset Device & Apply** under the **User Config** window.
 
@@ -66,7 +66,7 @@ To enable the Effects System simply check the **Enable Effects** box and reset t
 ### Custom Materials and Embedded Configs
 Effects configs can be embedded inside worlds, so that when the world is loaded the config will automatically be used until the end of the map.
 
-Assuming you've [integrated](https://github.com/SleepKiller/shaderpatch/wiki/Integrating-Tools) the SP tools into your world embedding a config is straightforward. The first thing you need is for world to have a regular `MAP.fx` file, it can be empty, but the existence of the file is important. Next you just need use the [Devloper Screen](https://github.com/SleepKiller/swbfii-shaderpatch/wiki/Developer-Screen) to save out your config under the name `MAP.spfx` and this is important it must be in the same folder as `MAP.fx`. After that you're done! Whenever the SP version of your map is loaded it should now include your config.
+Assuming you've [integrated](https://github.com/SleepKiller/shaderpatch/wiki/Integrating-Tools) the SP tools into your world embedding a config is straightforward. The first thing you need is for world to have a regular `MAP.fx` file, it can be empty, but the existence of the file is important. Next you just need use the [Devloper Screen](https://github.com/SleepKiller/shaderpatch/wiki/Developer-Screen) to save out your config under the name `MAP.spfx` and this is important it must be in the same folder as `MAP.fx`. After that you're done! Whenever the SP version of your map is loaded it should now include your config.
 
 Now for a couple of gotchas. If you're map didn't already have `MAP.fx` it's possible you'll also need to add a reference to it in `MAP.req`. This just looks like this.
 ```
@@ -299,7 +299,7 @@ Sets the color to tint the Dirt with.
 Sets name of the texture to use as the Lens Dirt. The texture must be munged with 
 `sp_texture_munge` and be available (loaded) ingame. 
 
-There are currently no builtin dirt textures but I would like to [change](https://github.com/SleepKiller/swbfii-shaderpatch/issues/20) this.
+There are currently no builtin dirt textures but I would like to [change](https://github.com/SleepKiller/shaderpatch/issues/20) this.
 
 ### Post Processing.Vignette
 Vignette is a lens effect that causes the edges of an image to be darkend. It is a very 

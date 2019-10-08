@@ -2,6 +2,8 @@
 * [Intro](#intro)
 * [Config Files](#config-files)
   * [Config.Global](#ConfigGlobal)
+    * [Config.Global.BlendingMode](#ConfigGlobalBlendingMode)
+    * [Config.Global.FarTerrain](#ConfigGlobalFarTerrain)
     * [Config.Global.UseEnvironmentMapping](#ConfigGlobalUseEnvironmentMapping)
     * [Config.Global.EnvironmentMap](#ConfigGlobalEnvironmentMap)
     * [Config.Global.UseZEStaticLighting](#ConfigGlobalUseZEStaticLighting)
@@ -24,7 +26,7 @@
     * [Config.Materials.AlbedoMap](#ConfigMaterialsAlbedoMap)
     * [Config.Materials.MetallicRoughnessMap](#ConfigMaterialsMetallicRoughnessMap)
 * [Terrain Texture Builtins](#terrain-texture-builtins)
-* [Low Detail Handling](#low-detail-handling)
+* [Far Scene Terrain Optimizations](#far-scene-terrain-optimizations)
 * [Triangle Texture Selection](#triangle-texture-selection)
 * [Example Configs](#example-configs)
 
@@ -65,6 +67,29 @@ The format of `.tmtrl` files is similar to `.mtrl` but very much distinct. Like 
 ### Config.Global
 The `Global` section in the config contains settings that affect all the materials that make up the terrain.
 
+#### Config.Global.BlendingMode
+Blending mode for the terrains textures. Options are.
+
+- `Height` - Use height maps to blend between textures.
+- `Basic` - Simple linear blending like stock terrain has. Cheaper than height based blending. 
+
+Defaults to `Height`.
+
+#### Config.Global.FarTerrain
+Geometry detail for terrain in the far scene. Options are.
+
+- `Downsampled` - Downsample the terrain to 64x64 grids. Has the potential for better performance in some cases. But due to the downsampling and the way the far scene works in SWBFII it is only suitable for terrains with no hills/mountains.
+- `Fullres` - Use the same geometry for the far scene as the near scene. Works in all cases.
+
+Defaults to `Fullres`.
+
+#### Config.Global.TerrainOffset
+Offsets the terrain by specified amount. Can be used to work around misaligned terrain. Provide as an array of three values. 
+
+```yaml
+TerrainOffset: [0.0, 0.0, -8.0] # x, y, z
+```
+
 #### Config.Global.UseEnvironmentMapping
 Use an envmap for reflections on the terrain. Currently only supported for `normal_ext` terrain and defaults to `no`.
 
@@ -78,13 +103,13 @@ Use diffuse lighting baked in ZE editor and mark the terrain as statically lit. 
 Equivalent of `sRGB` value in `*.tex` files for terrain diffuse texture array. Only applicable to `normal_ext` and defaults to `yes`.
 
 #### Config.Global.BumpMappingType
-The type of bump mapping to use. Options are,
+The type of bump mapping to use. Parallax options may be unsuitable for terrain with widely varying elevation due to problems relating to normal transitions. Options are,
 
 - `Normal Mapping` - Simple normal mapping.
 - `Parallax Offset Mapping` - Parallax Mapping with Offset Limiting, can give the illusion of greater depth to the image at a fraction of the cost of `Parallax Occlusion Mapping`.
 - `Parallax Occlusion Mapping` - Parallax Occlusion Mapping, see [documentation](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Rendertype#parallax-occlusion-mapping) here.
 
-Defaults to `Parallax Offset Mapping`.
+Defaults to `Normal Mapping`.
 
 #### Config.Global.Rendertype
 The rendertype to use for the terrain. Can be `normal_ext` or `pbr`. Defaults to `normal_ext`.
@@ -108,7 +133,7 @@ Roughness modifier, multiplied with the blended roughness map value before calcu
 The `Materials` section in the config contains a listing for each material or "game texture" in the terrain. They do not have to be in order but each texture must have an entry. Even though they will be listed as "Config.Materials.*" all keys listed below for the individual entries and are thus really of the format "Config.Materials.texture_name.*".
 
 #### Config.Materials.HeightScale
-Height scale for parallax effects (if used). Defaults to `0.05`. 
+Height scale for parallax effects (if used). Defaults to `0.05`. The terrain shaders are coded to recognize `0.0` as meaning skip parallax occlusion mapping for this texture.
 
 #### Config.Materials.SpecularExponent
 Specular exponent for `normal_ext`. Defaults to `64.0`. 
@@ -152,12 +177,8 @@ The texture assembler for terrain recognizes some of SP's [builtin](https://gith
 | `$null_diffusemap` | A white texture. |
 | `$null_glossmap` | A texture with the value of `0.0`, effectively removing all specular lighting from the material. |
 
-## Low Detail Handling
-A low detail model for the far scene is also created for the terrain in addition to the normal ones. This is created by downsampling the terrain to 64x64 grids (or 65x65 points). This downsampled terrain then goes through most of the same processes as the regular terrain except it isn't sorted into segments. It is instead kept as a single model so that it can be drawn in a single draw call. 
-
-In theory this should have the least CPU impact on the game at the cost of some GPU overdraw in the far scene. It remains to be seen if this is a worthwhile trade off.
-
-Additionally the low detail terrain will use a separate (automatically generated) material that will have any parallax effects disabled for it and won't use height map based blending.
+## Far Scene Terrain Optimizations
+Far scene terrain has a couple special things happen to it to reduce it's cost. Specifically the `BumpMappingType` will be set to `Normal Mapping` for it and the `BlendingMode` to `Basic`.
 
 ## Triangle Texture Selection
 Each triangle on the terrain can only blend between up to three textures at once. The way this is done is intended to be intuitive and just give the right result. So in most cases you shouldn't have to worry about it. 
@@ -168,26 +189,13 @@ First the texture weights of the three terrain points making up the terrain are 
 
 [[/images/terrain_texture_selection.png|Points considered during selecting textures for a triangle.]]
 
-The textures to use are then selected by working down the texture weights from the top. The first texture to have non-zero weight across all the fetched points is selected as the first texture. Then the process repeats starting from the selected texture, the first texture to have non-zero weight across the points below it is chosen. Repeat one last time for the final texture.
+The textures to use are then selected by determining what textures have the greatest total contribution across all fetched. So say you're terrain had five textures and these textures each had these hypothetical weights across all the considered points. Then the textures whose weights are bolded would be the one's chosen for use as they had the highest total contribution to the terrain points.
 
-If we reduce the explanation down to one point and we had these weights in ZE for that point the textures in bold would be the ones chosen to be used
-
-- 16 - 0
-- **15 - 10**
-- 14 - 0
-- 13 - 0
-- 12 - 0
-- 11 - 0
-- **10 - 128**
-- **9 - 64**
-- 8 - 32
-- 7 - 0
-- 6 - 0
-- 5 - 20
-- 4 - 0
-- 3 - 0
-- 2 - 0
-- 1 - 255
+0. **0.25**
+1. 0.1
+2. **0.20**
+3. 0.05
+4. **0.15**
 
 
 ## Example Configs
