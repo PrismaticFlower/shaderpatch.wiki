@@ -14,7 +14,7 @@ Welcome to the shaderpatch wiki!
 * [Shader Patch Textures](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Textures)
 * [Shader Patch Effects System](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Effects-System)
 * [Shader Patch Color Grading Regions](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Color-Grading-Regions)
-* [Shader Patch Supplied Rendertypes](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Supplied-Rendertypes)
+* [Shader Patch Rendertypes](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Rendertypes)
 * [Shader Patch Reference Maps](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Reference-Maps)
 * [Developer Screen](https://github.com/SleepKiller/shaderpatch/wiki/Developer-Screen)
 
