@@ -7,6 +7,7 @@
 * [Individual Effect Documentation](#individual-effect-documentation)
   * [Control](#control)
     * [Control.HDR Rendering](#controlhdr-rendering)
+    * [Control.Request Order-Independent Transparency](#controlrequest-order-independent-transparency)
   * [Post Processing.Color Grading](#post-processingcolor-grading)
     * [Post Processing.Color Grading.Color Filter](#post-processingcolor-gradingcolor-filter)
     * [Post Processing.Color Grading.Exposure](#post-processingcolor-gradingexposure)
@@ -152,6 +153,11 @@ This one isn't actually an effect, rather it is the grouping used for settings t
 Switching this on causes two things to happen. The first one is that the game will be drawn to 16-bit floating point render targets, allowing pixels to go above 1.0 in brightness. The second is that the game will be (with some guesswork) drawn in a linear colour space. However for correct results any normal mapped surfaces *must* be drawn using custom materials.
 
 This is mostly here so PBR materials can be drawn correctly and for future extensions. Switching it on does come at a slight performance cost and does produce visually different results. (Whether or not it looks better or not for your mod is something for you to decide.)
+
+#### Control.Request Order-Independent Transparency
+Informs Shader Patch that the current map contains geometry that will only render correctly if Order-Independent Transparency is applied. If OIT is supported on the user's GPU it will be turned on for maps that set this, even if the user has OIT switched off.
+
+Only use if your map requires it as OIT isn't free.
 
 ### Post Processing.Color Grading
 Always active post-processing Effect. Let's you adjust things like Exposure/Brightness, Saturation, Contrast, etc. Like all Post Processing Effects it is done before the interface/HUD is drawn and only ever affects the world.
