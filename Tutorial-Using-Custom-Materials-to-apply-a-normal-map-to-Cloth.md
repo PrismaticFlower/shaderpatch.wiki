@@ -116,7 +116,7 @@ ReadDataFile("shader_patch_api.script")
 ScriptCB_DoFile("shader_patch_api")
 
 -- Check if Shader Patch is installed and if it is test the version.
-local useShaderPatch = gSP_Installed and SP_TestVersion(1, 0, 0)
+local useShaderPatch = gSP_Installed and SP_TestVersion(1, 1, 0)
 ```
 
 So say in the case of our example we had the following line in our map's script to load
