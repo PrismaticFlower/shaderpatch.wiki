@@ -12,7 +12,7 @@ If the game stays windowed even when loading a map then you're game's resolution
 Go into your game's settings and change the selected resolution from 800x600 to 1024x768. SP will take care of the rest. If you only see 800x600 in the settings then quit the game, go into your GameData folder then into `data` -> `_lvl_pc` and delete `vidmode.ini`. This should force the game to regenerate it's resolution list next time you start it.
 
 #### I want the main menu to be full-screen.
-Simply open up the user config in your preferred text editor (notepad is fine if you don't have one) look for `Treat 800x600 As Interface` and set it to `no`. SP should now always make the game full-screen, even in the main menu.
+Simply open up the user config (the `shader patch.yml` in your game's directory) in your preferred text editor (notepad is fine if you don't have one) look for `Treat 800x600 As Interface` and set it to `no`. SP should now always make the game full-screen, even in the main menu.
 
 #### I want to change resolutions.
 Unfortunately SP does not currently support display mode changing. This is because SP never actually puts the game into exclusive full-screen, instead it just makes the game's resolution match your desktop resolution and position's the game's window accordingly. On Windows 10 this gives you all the performance gains (and in some cases more, like when you have something overlaid on top of the game) of exclusive full-screen without any of the pain or problems of exclusive full-screen.
