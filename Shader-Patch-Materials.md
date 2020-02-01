@@ -61,7 +61,6 @@ The state of these flags will be edited into the munged models produced by the m
 | Transparent | Enable or disable transparent rendering for models this material is applied to. |
 | HardEdged | Enable or disable hard edged rendering for models this material is applied to. That is when drawing any fragment with alpha value below 0.5 will be discarded and (unless Flags.Transparent is also set) any value above 0.5 will be set to 1.0 |
 | DoubleSided | Enable or disable double sided rendering. By default back facing triangle are culled, setting this causes triangles to drawn on both sides. |
-| StaticallyLit | Mark the model as statically lit, causing it to stop receiving lighting from lights where `Static == 1`. |
 | Unlit | Disable lighting for the material. If the rendertype being used doesn't support unlit materials then SP will fast fail (intentionally crash). (Inversely for any rendertype that only supports unlit materials not setting this will cause the same thing.) |
 
 ### Textures
