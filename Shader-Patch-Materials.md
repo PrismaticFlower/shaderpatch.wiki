@@ -50,7 +50,7 @@ This section holds all properties provided by the rendertype. There is no hardco
 ### Flags
 __** Deprecated as of v1.3! **__
 
-To keep using these flags you must edit your munge scripts to pass `--usemtrlflags` to `material_munge`.
+To keep using these flags you must edit your munge scripts to pass `--usemtrlflags:true` to `material_munge`.
 
 The flags section contains builtin properties that are not controlled by the rendertype (the rendertype is not even aware of them). They provided a quick and convenient way to set material flags that control render state that the game can manage better than Shader Patch. 
 
@@ -85,7 +85,7 @@ In general you shouldn't have to worry about the actual tool itself and can inst
 | --sourcedir, -s | \<source directory\>  | Path to search for input .mtrl files. |
 | --mungedsourcedir, -m | \<munged source directory\>  | Path to search for input munged files. |
 | --descdir, -d | \<description directory\>  | Add a path to search for descriptions of rendertypes. |
-| --usemtrlflags | | Enables the usage of the old 'Flags' section in .mtrl files. |
+| --usemtrlflags | \<true\|false\> | Enables the usage of the old 'Flags' section in .mtrl files. |
 
 Below is a slightly more detailed description of each argument and it's effect.
 
