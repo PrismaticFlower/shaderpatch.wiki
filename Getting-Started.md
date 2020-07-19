@@ -60,6 +60,6 @@ There are three key things you need to learn before you're all set. Links to the
 * [Supplied Rendertypes](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Rendertypes)
 * [Effects](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Effects-System)
 * [Developer Screen](https://github.com/SleepKiller/shaderpatch/wiki/Developer-Screen)
-* [Reference Maps](https://github.com/SleepKiller/shaderpatch/wiki/Materials-&-Effects-Reference-Map)
+* [Reference Maps](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Reference-Maps)
 
 Have fun, feel free to ask questions and maybe if Shader Patch proves useful to you contribute to it. Improvements to this documentation would be greatly appreciated! 
