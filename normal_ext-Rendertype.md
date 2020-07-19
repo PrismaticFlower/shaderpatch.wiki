@@ -8,20 +8,6 @@ All rendertypes with a `SpecularExponent` of `64.0` should aim to simply be fast
 | `normal_ext.specular` | Normal mapped diffuse and specular lighting.  |
 | `normal_ext.dynamic`  | Same as `normal_ext` but for [Dynamic Geoemtry](#dynamic-geoemtry-support). |
 | `normal_ext.specular.dynamic` | Same as `normal_ext.specular`but for [Dynamic Geoemtry](#dynamic-geoemtry-support). |
-| `normal_ext`  | Normal mapped diffuse lighting.  |
-| `normal_ext.specular` | Normal mapped diffuse and specular lighting.  |
-| `normal_ext-tessellated.smoothed` | Same as `normal_ext` with tessellation smoothing enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.smoothed.specular` | Same as `normal_ext.specular` with tessellation smoothing enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.smoothed.dynamic` | Same as `normal_ext.dynamic` with tessellation smoothing enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.smoothed.specular.dynamic`| Same as `normal_ext.specular.dynamic` with tessellation smoothing enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.displacement mapped` | Same as `normal_ext` with tessellation displacement mapping enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.displacement mapped.specular` | Same as `normal_ext.specular` with tessellation displacement mapping enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.displacement mapped.dynamic` | Same as `normal_ext.dynamic` with tessellation displacement mapping enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.displacement mapped.specular.dynamic` | Same as `normal_ext.specular.dynamic` with tessellation displacement mapping enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.smoothed.displacement mapped` | Same as `normal_ext` with tessellation smoothing and displacement mapping enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.smoothed.displacement mapped.specular` | Same as `normal_ext.specular` with tessellation smoothing and displacement mapping enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.smoothed.displacement mapped.dynamic` | Same as `normal_ext.dynamic` with tessellation smoothing and displacement mapping enabled. See [Tessellation Notes](#tessellation-notes) |
-| `normal_ext-tessellated.smoothed.displacement mapped.specular.dynamic` | Same as `normal_ext.specular.dynamic` with tessellation smoothing and displacement mapping enabled. See [Tessellation Notes](#tessellation-notes) |
 
 ### Material Properties
 
@@ -124,30 +110,6 @@ Type: `float`
 
 An additional factor to affect the envrioment map's visibility. In the range [0.0001, 1.0], 1.0 is no change and lower numbers make the reflections less visible.
 
-#### DisplacementScale
-
-Type: `float`
-
-Amount to scale the displacement map's value by when performing displacement mapping using tessellation. 
-
-#### DisplacementOffset
-
-Type: `float`
-
-Offset added to the displacement map's value by when performing displacement mapping using tessellation. 
-
-#### TessellationDetail
-
-Type: `float`
-
-Amount of tessellation to perform when tessellation is enabled. Try a starting point of `64` or `128` and increase or decrease as needed. 
-
-#### TessellationSmoothingAmount
-
-Type: `float`
-
-The amount to blend between the smoothed triangles positions and the the unsmoothed positions when performing tessellation smoothing. This must be a value in the range `0.0` to `1.0`, a value of a `1.0` is the default and indicates to fully use the smooth position. There is probably little point to editing this but it is here if you need to tweak it to stop tessellation seams showing up.
-
 #### DynamicNormalSign
 
 Type: `float`
@@ -162,8 +124,6 @@ The sign of normals of dynamic materials. (Only affects dynamic materials.) Foli
 * `NormalMap` - Set the normal map. Unlike `pc_TextureMunge` `sp_texture_munge` can not convert height maps to normal maps so the input must be a normal map already. If the material's rendertype is `normal_ext.specular` then the format for the texture should be set to `BC7_ALPHA` and the gloss map for the material should be in the alpha channel. If the material is diffuse only then the format should be  `BC5`.
 
 * ` HeightMap` - Height map for parallax occlusion mapping. Format should always be `BC4`.
-
-* `DisplacementMap` - Displacement map for use with tessellation. Format should always be `BC4`.
 
 * ` DetailMap` - Set the detail map to be blended with the diffuse map by doing `Diffuse * (Detail * 2)`. Format should be `BC7`.
 
@@ -195,18 +155,3 @@ Parallax occlusion mapping is a more sophisticated bump mapping method than norm
 The specific algorithm used by Shader Patch displaces downwards from 1.0 in the height map.
 
 Blurry height maps tend to produce better results than sharp height maps. Also if you intend to apply this to a model that isn't just a flat plane for best results bake the normal map and height map from a high detail version of the same model.
-
-Parallax occlusion mapping is unavailable on tessellated rendertypes.
-
-### Tessellation Notes
-The tessellation provided by the `normal_ext` rendertype offers two key features. Smoothing and Displacement Mapping.
-
-The smoothing is accomplished using PN Triangles. Which you can lookup to find out more on if you're really curious. What it does is smooth out the tessellated surface along the direction of the surface's normals, potentially adding detail.
-
-The displacement mapping is accomplished by sampling a displacement map and shifting the vertex position along the vertex's normal by that amount. The key advantage of displacement mapping over parallax occlusion mapping is that it can receive anti-aliasing from MSAA, shadows cast on it will be correct and it can be displaced in either direction. (POM always displaces down but displacement mapping using tessellation can displace up or down.)
-
-An important thing to know about tessellation is that it is easy to expose seams in the geometry, due to ~~exciting~~ dull reasons Shader Patch has no builtin mechanism to help you counter this. It is up to you to use sensible `DisplacementScale`, `DisplacementOffset` and `TessellationDetail` to prevent this.
-
-Another thing to know is that typically if you have a flat normal mapped surface the best and fastest way to draw it is to use two triangles to create a quad. However when performing tessellation on this surface (depending on the frequency of the displacement map) you may not actually create enough triangles to get a good result. In this subdivide the surface (don't go overboard though otherwise you'll get too many triangles and you're performance will plummet) in your model editor and try again.
-
-The final thing to be aware of is that once again due to ~~exciting~~ slight interesting reasons hard edged transparency is not supported on tessellated surfaces.
