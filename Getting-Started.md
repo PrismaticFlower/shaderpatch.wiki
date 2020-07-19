@@ -57,7 +57,7 @@ There are three key things you need to learn before you're all set. Links to the
 
 * [Materials](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Materials)
 * [Textures](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Textures)
-* [Supplied Rendertypes](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Supplied-Rendertypes)
+* [Supplied Rendertypes](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Rendertypes)
 * [Effects](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Effects-System)
 * [Developer Screen](https://github.com/SleepKiller/shaderpatch/wiki/Developer-Screen)
 * [Reference Maps](https://github.com/SleepKiller/shaderpatch/wiki/Materials-&-Effects-Reference-Map)
