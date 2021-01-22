@@ -28,7 +28,7 @@ Color to tint the scene behind the water, when look through the water from a bac
     
 #### ReflectionColor
 - Type: float
-- Default: [0.25, 0.50, 0.75]
+- Default: [1.0, 1.0, 1.0]
 
 Color to tint the reflections on the water.
 
