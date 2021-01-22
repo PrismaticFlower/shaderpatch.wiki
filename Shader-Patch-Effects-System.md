@@ -232,7 +232,7 @@ contribute their channel's final color. By default each channel is made up using
 Adjust the colors in HSV space. The `Hue` adjustment will be added in while the `Saturation` and `Value` adjustments will be multiplied in.
 
 ### Post Processing.Tonemapping
-Shader Patch comes with the ability to render the game to floating point render targets, in a linear color space and some custom rendertypes (PBR ones) even require it to be. Even when this feature is disable the Effects System does it's post processing in a linear color space using floating point textures. 
+Shader Patch comes with the ability to render the game to floating point render targets, in a linear color space and some custom materials (PBR ones) even require it to be. Even when this feature is disable the Effects System does it's post processing in a linear color space using floating point textures. 
 
 Both these things possible for some **very** bright surfaces to find their way into the scene Shader Patch provides several tonemapping options that can be used to reign everything in for display.
 

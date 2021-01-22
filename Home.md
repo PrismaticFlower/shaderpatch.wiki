@@ -10,11 +10,12 @@ Welcome to the shaderpatch wiki!
 * [Integrating Tools](https://github.com/SleepKiller/shaderpatch/wiki/Integrating-Tools)
 * [Tutorials](https://github.com/SleepKiller/shaderpatch/wiki/Tutorials)
 * [Shader Patch Materials](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Materials)
+* [Shader Patch  v1.4 Materials Update](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-v1_4_Materials_Update)
+* [Shader Patch Material Types](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Material-Types)
 * [Shader Patch Terrain Materials](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Terrain-Materials)
 * [Shader Patch Textures](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Textures)
 * [Shader Patch Effects System](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Effects-System)
 * [Shader Patch Color Grading Regions](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Color-Grading-Regions)
-* [Shader Patch Rendertypes](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Rendertypes)
 * [Shader Patch Reference Maps](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Reference-Maps)
 * [Developer Screen](https://github.com/SleepKiller/shaderpatch/wiki/Developer-Screen)
 

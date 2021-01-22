@@ -5,7 +5,7 @@ So I thought about what would be a neat example of how Shader Patch's materials 
 
 We'll be using this texture later on in the tutorial so if you're wanting to follow it word for word download this. Also make a custom `rep` side ready to munge, as that is what we'll be editing.
 
-![repinfclonecommander.png](http://u.cubeupload.com/SleepKiller/repinfclonecommander.png)
+[[/images/tutorial_input_texture.png|Sample cloth normal map.]]
 
 ## How Shader Patch's materials work
 So first I want to quickly explain some terminology.
@@ -16,11 +16,8 @@ This is any normal texture that the game has and uses to draw things. This is wh
 ### Shader Patch Texture
 Or just "Patch Texture" for shorthand. This a texture that the game can not see but Shader Patch can and unlike Game Textures Shader Patch knows the name of Patch Textures.
 
-### Rendertype
-A named set of related shaders that are used to render objects on screen. Shader Patch Comes with several [rendertypes](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Supplied-Rendertypes) for use by materials.
-
 ### Custom Material
-A user supplied configuration that selects the Rendertype to use when drawing something,configures it and defines what Patch Textures to use as well.
+A user supplied configuration that selects the material type to use when drawing something, configures it and defines what Patch Textures to use as well.
 
 ___
 
@@ -77,34 +74,28 @@ And we're done setting up our textures. Hopefully that was fairly easy to unders
 One last step before we can get to testing our material. In `materials/` make a file called `rep_inf_clonecommander_cape.mtrl` and fill it with this.
 
 ```yml
-RenderType: normal_ext.specular.dynamic
+Type: normal_ext
 
 Material:
+   UseSpecularLighting: yes
+   IsDynamic: yes
+
    DiffuseColor:  [1.0, 1.0, 1.0]
    SpecularColor: [1.0, 1.0, 1.0]
-   
+
    SpecularExponent: 64.0
    GlossMapWeight: 1.0
-
-Flags:
-   Transparent: no
-   HardEdged: no
-   DoubleSided: no
-   StaticallyLit: no   
-   Unlit: no
    
 Textures:
    DiffuseMap: rep_inf_clonecommander_cape
    NormalMap: rep_inf_clonecommander_cape_normalmap
 ```
 
-There are a few things to break down here. First we set the `RenderType`, we're going to be using the [normal_ext](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Rendertype) family of rendertypes. Specifically `normal_ext.specular.dynamic` which gives us the normal map, specular lighting and it'll generate the tangent vectors we need for normalmapping dynamically. If we were applying the material to regular geometry we'd use `normal_ext.specular`. If you want examples on the [pbr](https://github.com/SleepKiller/shaderpatch/wiki/pbr-Rendertype) family of rendertypes check out the [Materials & Effects Reference Map](https://github.com/SleepKiller/shaderpatch/wiki/Materials-&-Effects-Reference-Map).
+There are a few things to break down here. First we set the `Type`, we're going to be using the [normal_ext](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Material-Type) material type.
 
-Next we define the `Material` properties, most of these should be self explanatory. And you can check out descriptions of them over [here](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Rendertype#material-properties).
+Next we define the `Material` properties, most of these should be self explanatory. And you can check out descriptions of them over [here](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Material-Type#material-properties).
 
-The `Flags` are interesting. These aren't actually passed to Shader Patch and instead control some of the game's normal material flags. Shader Patch's material munger will edit these flags into any model's material info when it does it's fixs ups for the custom material. As such since cloth does not use the game's normal material flags these flags are actually useless for us, but for normal models they would not be and would do what they say. You can find descriptions of them over [here](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Materials#flags). 
-
-`Textures` should also be self explanatory we reference the textures the `RenderType` needs. As we learn from [here](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Rendertype#texture-properties) we need to specify `DiffuseMap` and `NormalMap` so that is exactly what we do. Note that we leave both the image file extension out and the `.tex` file extension out.
+`Textures` should also be self explanatory we reference the textures the `Type` needs. As we learn from [here](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Material-Type#texture-properties) we need to specify `DiffuseMap` and `NormalMap` so that is exactly what we do. Note that we leave both the image file extension out and the `.tex` file extension out.
 
 ## Lua Changes
 Finally before we test we just need to edit our map's Lua script to load the Shader Patch version of the lvl when Shader Patch is installed and load the normal lvl when it isn't.
@@ -146,4 +137,4 @@ reader. This should suffice to hit the ground running with Shader Patch's Custom
 
 Finally we get to do the exciting thing and test the material! In our case I would say it's fine demonstration of Custom Materials, it may not convince you to run out and apply specular to the clone commander in your mod but it gets the point across.
 
-![Shiny Shiny](http://u.cubeupload.com/SleepKiller/689StarWarsBattlefrontI.png)
+[[/images/tutorial_result.png|The result of our work.]]

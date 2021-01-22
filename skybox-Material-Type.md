@@ -1,9 +1,4 @@
-A rendertype that let's you use easily use skyboxes ingame. Should be applied to the sky dome model or equivalent. Can only be applied to `Unlit` models!
-
-| Rendertype  | Description |
-| ----------- | ----------- |
-| `skybox`  | Simple skybox.  |
-| `skybox.emissive` | Skybox with an emissive skybox overlaid on top. See [EmissivePower](#EmissivePower) and [SkyboxEmissive](#SkyboxEmissive). |
+A material type that let's you use easily use skyboxes ingame. Should be applied to the sky dome model or equivalent. Can only be applied to `Unlit` models!
 
 ### Material Properties
 
@@ -13,6 +8,12 @@ Type: `float`
 
 Value determining how much to increase or decrease the brightness of emissive textures. 0.0 is no change.
 
+
+#### UseEmissiveMap
+
+Type: `bool`
+
+Enables or disables using an emissive map, [SkyboxEmissive](#SkyboxEmissive).
 
 ### Texture Properties
 

@@ -1,8 +1,4 @@
-A rendertype that let's you use Shader Patch textures on unlit models. Can only be applied to `Unlit` models, obviously.
-
-| Rendertype  | Description |
-| ----------- | ----------- |
-| `basic_unlit`  | Simple unlit rendertype.  |
+A material type that let's you use Shader Patch textures on unlit models. Can only be applied to `Unlit` models, obviously.
 
 ### Material Properties
 

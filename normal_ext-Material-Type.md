@@ -1,23 +1,18 @@
-A requested rendertype that I am all too keen to provide. The goal is to provide a single pass way of drawing normal mapped objects. (And the provide a simple way for models receive specular lighting for all lights affecting them rather than just those marked for it.)
-
-All rendertypes with a `SpecularExponent` of `64.0` should aim to simply be faster replacements for the stock equivalent without any significant visual deviation. 
-
-| Rendertype  | Description |
-| ----------- | ----------- |
-| `normal_ext`  | Normal mapped diffuse lighting.  |
-| `normal_ext.specular` | Normal mapped diffuse and specular lighting.  |
-| `normal_ext.dynamic`  | Same as `normal_ext` but for [Dynamic Geoemtry](#dynamic-geoemtry-support). |
-| `normal_ext.specular.dynamic` | Same as `normal_ext.specular`but for [Dynamic Geoemtry](#dynamic-geoemtry-support). |
+A material type that works in a very similar way to "normal" materials in the game. It however has an extended feature set, including the ability to receive specular lighting from any light source.
 
 ### Material Properties
-
-#### 
 
 #### DiffuseColor
 
 Type: `vec3`
 
 Set the diffuse color to be multiplied with the diffuse map.
+
+#### UseSpecularLighting
+
+Type: `bool`
+
+Enable or disable the use of specular lighting on the material.
 
 #### SpecularColor
 
@@ -110,6 +105,12 @@ Type: `float`
 
 An additional factor to affect the envrioment map's visibility. In the range [0.0001, 1.0], 1.0 is no change and lower numbers make the reflections less visible.
 
+#### IsDynamic
+
+Type: `bool`
+
+When true marks the material as being for [Dynamic Geoemtry](#dynamic-geoemtry-support).
+
 #### DynamicNormalSign
 
 Type: `float`
@@ -121,7 +122,7 @@ The sign of normals of dynamic materials. (Only affects dynamic materials.) Foli
 
 * `DiffuseMap` - Set the diffuse map, same as the game's normal diffuse texture. Should use `BC7` or `BC7_ALPHA` format. (See [here](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) The alpha channel is never the gloss map, instead it is (if transparency is enabled in the material flags) transparency If the texture is being used in a transparent material then `PremultiplyAlpha` should be `true`. If the material will be used with HDR rendering then `sRGB` should be `true`, otherwise it should be `false`.
 
-* `NormalMap` - Set the normal map. Unlike `pc_TextureMunge` `sp_texture_munge` can not convert height maps to normal maps so the input must be a normal map already. If the material's rendertype is `normal_ext.specular` then the format for the texture should be set to `BC7_ALPHA` and the gloss map for the material should be in the alpha channel. If the material is diffuse only then the format should be  `BC5`.
+* `NormalMap` - Set the normal map. Unlike `pc_TextureMunge` `sp_texture_munge` can not convert height maps to normal maps so the input must be a normal map already. If `UseSpecularLighting` is true then the format for the texture should be set to `BC7_ALPHA` and the gloss map for the material should be in the alpha channel. If the material is diffuse only then the format should be  `BC5`.
 
 * ` HeightMap` - Height map for parallax occlusion mapping. Format should always be `BC4`.
 
@@ -141,9 +142,9 @@ The sign of normals of dynamic materials. (Only affects dynamic materials.) Foli
 * `EnvMap` - The environment map. Format Should be `BC7` or `BC6H_UF16`. If the material will be used with HDR rendering then `sRGB` should be set to `yes` if the format is `BC7`.
 
 ### Dynamic Geoemtry Support
-The `dynamic` rendertypes are intended for use with dynamic geometry. This is Shader Patch's way of saying it's intended for use with cloth and foliage billboards. Both of which are fully capable of having custom materials applied to them but are not capable of having their tangent vectors generated beforehand at munge time (a requirement for normal mapping). 
+`IsDynamic` enables a material to be used with dynamic geometry. This is Shader Patch's way of saying it's intended for use with cloth and foliage billboards. Both of which are fully capable of having custom materials applied to them but are not capable of having their tangent vectors generated beforehand at munge time (a requirement for normal mapping). 
 
-The `dynamic` rendertypes solve this by generating the tangents at runtime in the pixel shader. In order for this to work correctly the geometry must follow the following rule.
+The `IsDynamic` materials solve this by generating the tangents at runtime in the pixel shader. In order for this to work correctly the geometry must follow the following rule.
 
 Each vertex making up a triangle in the geometry must have unique texture coordinates.
 

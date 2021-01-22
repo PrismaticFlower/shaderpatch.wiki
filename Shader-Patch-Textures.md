@@ -65,7 +65,7 @@ If you're unsure what sRGB is and what to set this then refer to the table below
 | Normalmap Texture | Linear |
 
 ### PremultiplyAlpha
-A boolean value indicating whether to convert the input image to premultiplied alpha or not. The correct value for this depends on the target rendertype of the material using this texture. If the material transparent textures to have premultiplied alpha then this should be `yes` else it should be `no`. If the input texture has no alpha channel it should always be `no`.
+A boolean value indicating whether to convert the input image to premultiplied alpha or not. The correct value for this depends on the target material type of the material using this texture. If the material transparent textures to have premultiplied alpha then this should be `yes` else it should be `no`. If the input texture has no alpha channel it should always be `no`.
 
 ### CompressionFormat
 The compression format to use. Below is an overview of each one supported and what to use it for. (For a more in depth look see [here](http://www.reedbeta.com/blog/understanding-bcn-texture-compression-formats/).)

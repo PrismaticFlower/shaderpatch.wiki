@@ -1,19 +1,15 @@
-A rendertype that let's you tweak your particles in various ways. Currently only available from v1.4.0-preview.1 release. Nothing on this page is final (until the v1.4 RC/stable release), so if you have any ideas for things you'd like added or changed don't hesitate to open an issue about it or get in touch some other way. That said the core functionalty present here likely won't be removed/changed so don't be afraid to start using them.
+A material type that let's you tweak your particles in various ways. Currently only available from v1.4.0-preview.1 release. Nothing on this page is final (until the v1.4 RC/stable release), so if you have any ideas for things you'd like added or changed don't hesitate to open an issue about it or get in touch some other way. That said the core functionalty present here likely won't be removed/changed so don't be afraid to start using them.
 
-Works the same way as other rendertypes, give the material the name of a stock texture being used by a particle and it'll be used for particles using that texture.
+Works the same way as other material type, give the material the name of a stock texture being used by a particle and it'll be used for particles using that texture.
 
-An important note is this rendertype can only be applied to particles. (Lightsabers and blaster bolts are drawn as particles.) You can exepect to get a crash if you attempt to use it on other geometry.
-
-| Rendertype  | Description |
-| ----------- | ----------- |
-| `particle_ext`  | Particles  |
+An important note is this material type can only be applied to particles. (Lightsabers and blaster bolts are drawn as particles.) You can exepect to get a crash if you attempt to use it on other geometry.
 
 ### Lightsaber/Blast Bolt Thoughts
-In general you'd probably use this rendertype to help get that pesky lightsaber bloom under control. Though the tips I'm about to give should be equally useful for blaster bolts as well.
+In general you'd probably use this material type to help get that pesky lightsaber bloom under control. Though the tips I'm about to give should be equally useful for blaster bolts as well.
 
 Firstly in your Shader Patch versions of the color maps for the lightsabers you should edit out (or just create new textures) the white core and replace it with a solid color (or pattern if you really wanted, it's your mod go crazy). The important thing is that it gets replaced with the color of the lightsaber. This needs to be done because the white core in the texture is typically where the washed-out bloom comes from with vanilla lightsabers and we don't need it because we can add it back using bloom and tonemapping.
 
-Second after applying this rendertype you'll likely notice the secondary particle that makes up a lightsaber in the game. This is what gives it it's glow, even when bloom is disabled. The name of it is `lightsabreglow.tga`, depending on if you like the look of it or not you may want to replace this texture with a 1x1 completely transparent texture and get rid of it for all your new fancy lightsabers.
+Second after applying this material type you'll likely notice the secondary particle that makes up a lightsaber in the game. This is what gives it it's glow, even when bloom is disabled. The name of it is `lightsabreglow.tga`, depending on if you like the look of it or not you may want to replace this texture with a 1x1 completely transparent texture and get rid of it for all your new fancy lightsabers.
 
 An easy way to do this (if you don't care about the texture being missing when SP isn't active) is to put a 1x1 fully transparent texture in your side (or in your ingame) folder and then add a reference to that texture. If you're unsure how to do that you basically add this:
 ```

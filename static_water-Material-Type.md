@@ -1,12 +1,7 @@
-A rendertype that let's you place water wherever you'd like in your map. The animation for the water can come from the game's stock scroll rendertype or by tweaking material properties. There is also no requirement that water be planar. This rendertype is not suitable for materials that be used in the far scene due to the presence of dynamic refraction. (You can use it, but refractions will be from the previous frame and not correct.)
-
-| Rendertype  | Description |
-| ----------- | ----------- |
-| `static_water`  | Water with dynamic refractions and static reflections.  |
-| `static_water.specular`  | Water with dynamic refractions, static reflections and specular highlights from lights.  |
+A material type that let's you place water wherever you'd like in your map. The animation for the water can come from the game's stock scroll rendertype or by tweaking material properties. There is also no requirement that water be planar. This material type is not suitable for materials that be used in the far scene due to the presence of dynamic refraction. (You can use it, but refractions will be from the previous frame and not correct.)
 
 ### Mimicking Stock Water
-This rendertype is designed to flexible enough to let you come close to the game's actual water. (Come close, there are a couple things, like collision and splashes that can not (easilly) be mimicked.)
+This material type is designed to flexible enough to let you come close to the game's actual water. (Come close, there are a couple things, like collision and splashes that can not (easilly) be mimicked.)
 
 The first thing to know is that if you mark your static water material as `Doublesided` then the `static_water` shader includes logic to not display reflections on the backside of the material. Helping you to recreate the look of being underwater. Although keep in mind doublesided surfaces do add to the GPU cost, so only do it for water that you actually want the camera to be able to look through from underneath.
 
@@ -82,6 +77,12 @@ Amount and direction the medium normal map moves per second. Set to `[0.0, 0.0]`
 
 Amount and direction the large normal map moves per second. Set to `[0.0, 0.0]` if animation comes from the game's stock scroll rendertype. See `SmallScroll` for rules on animation.
 
+#### UseSpecularLighting
+- Type: bool
+- Default: false
+
+Enable or disable the display of specular reflections from lights on the water.
+
 #### SpecularExponentDirLights:
 - Type: float
 - Default: 64.0
@@ -113,9 +114,3 @@ Normal map for the water. Will be sampled three times and differ scales and rota
 
 #### ReflectionMap
 Sets the envmap to use for reflections. Must be a cubemap. Format should be `BC7` or `BC6H_UF16`. If the material will be used with HDR rendering then `sRGB` should be set to `yes`.
-
-### Implicit Textures
-The `static_water` rendertype has two textures that will be provided by Shader Patch themselves and are largely implementation details. However as they will show up in the material editor they are documented here. Technically you can and are allowed to specify them yourself and point them towards custom textures, but it is hard to imagine a use case for that. (Possibly some dynamically distorted view of a monitor? Idk.)
-
-- DepthBuffer - At high refraction quality contains the depth buffer, otherwise a 1x1 white texture.
-- RefractionMap - Contains the refraction map.
