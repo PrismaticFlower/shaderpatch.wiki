@@ -92,6 +92,14 @@ Type: `float`
 
 Value determining how much to increase or decrease the brightness of emissive textures. 0.0 is no change.
 
+#### MultiplyEmissiveByVertexColor
+
+Type: `bool`
+
+When enabled the emissive map will be multiplied by the vertex color. When enabled the diffuse color will no longer be multiplied by the vertex color.
+
+For optimization the vertex color is also multiplied with the game's material color in the vertex shader. This will usually only be relevant if you have applied something like [Blink](https://github.com/SleepKiller/SWBF-msh-Blender-Export/blob/master/docs/reference_manual.md#materialsrendertypeblink-swbf2) to the game material.
+
 
 #### UseEnvMap
 
