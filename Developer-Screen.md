@@ -1,7 +1,7 @@
 ## Developer Screen
 Shader Patch includes a developer screen to let mod makers tweak things like effects ingame and see the results then save them out for use in a map.
 
-![Developer Screen as of v.0.7.0](http://u.cubeupload.com/SleepKiller/StarWarsBattlefrontI.png)
+[[/images/developer_screen.png|Developer Screen in v.0.7.0]]
 
 To get into the developer screen you simply have to press the key it is bound to. By default this is `\` however you can change it to whatever you like. To do so you just need to find and edit this section your `shader patch.yml` file.
 

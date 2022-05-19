@@ -5,7 +5,7 @@ This material type is designed to flexible enough to let you come close to the g
 
 The first thing to know is that if you mark your static water material as `Doublesided` then the `static_water` shader includes logic to not display reflections on the backside of the material. Helping you to recreate the look of being underwater. Although keep in mind doublesided surfaces do add to the GPU cost, so only do it for water that you actually want the camera to be able to look through from underneath.
 
-The second thing to know is that you can use a well placed [color grading region](https://github.com/SleepKiller/shaderpatch/wiki/shader-patch-color-grading-regions) to further enchance this illusion and tint the game world while the camera is under water.
+The second thing to know is that you can use a well placed [color grading region](https://github.com/PrismaticFlower/shaderpatch/wiki/shader-patch-color-grading-regions) to further enchance this illusion and tint the game world while the camera is under water.
 
 And finally for shallow water (like fountains or creeks) consider making the surface undearneath the water it's own object and making it's `FoleyFXGroup` be `water_foley`. Not really a Shader Patch specific tip but a useful for enhancing the water's illusion nonetheless.
 

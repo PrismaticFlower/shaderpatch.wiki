@@ -11,10 +11,10 @@ Now this leads to a very important piece of information. Materials are applied b
 So if we have a model section with a diffuse texture "amazing_bricks" and we wanted to apply a custom material to this model section we would name our material also "amazing_bricks". Make sense? If not at the end there are some example files you can download.
 
 ### Install Shader Patch
-You won't get very far without it,  grab the newest version from [here](https://github.com/SleepKiller/shaderpatch/releases).
+You won't get very far without it,  grab the newest version from [here](https://github.com/PrismaticFlower/shaderpatch/releases).
 
 ### Install & Integrate Tools
-First things first, install the tools check out [this](https://github.com/SleepKiller/shaderpatch/wiki/Integrating-Tools) guide for how to do that and then come back!
+First things first, install the tools check out [this](https://github.com/PrismaticFlower/shaderpatch/wiki/Integrating-Tools) guide for how to do that and then come back!
 
 ### Handle Shader Patch Loading
 If you followed the integration instructions correctly you should now be getting two `.lvl` files output for your world/side, one for you to load when Shader Patch isn't present (or custom materials are disabled by the user) and one for you to load when Shader Patch is present.
@@ -55,11 +55,11 @@ Your mod will now work regardless of if Shader Patch is installed, if it isn't i
 ### Learn About All The Shader Patch Things
 There are three key things you need to learn before you're all set. Links to their documentation are below, in general you should be able to skim read them and just reference back to them when you have questions.
 
-* [Materials](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Materials)
-* [Textures](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Textures)
-* [Supplied Material Types](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Material-Types)
-* [Effects](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Effects-System)
-* [Developer Screen](https://github.com/SleepKiller/shaderpatch/wiki/Developer-Screen)
-* [Reference Maps](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Reference-Maps)
+* [Materials](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Materials)
+* [Textures](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Textures)
+* [Supplied Material Types](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Material-Types)
+* [Effects](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Effects-System)
+* [Developer Screen](https://github.com/PrismaticFlower/shaderpatch/wiki/Developer-Screen)
+* [Reference Maps](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Reference-Maps)
 
 Have fun, feel free to ask questions and maybe if Shader Patch proves useful to you contribute to it. Improvements to this documentation would be greatly appreciated! 

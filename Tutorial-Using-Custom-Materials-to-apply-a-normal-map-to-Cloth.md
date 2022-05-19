@@ -1,5 +1,5 @@
 ## Intro
-This tutorial assumes you have already followed the [integration instructions](https://github.com/SleepKiller/shaderpatch/wiki/Integrating-Tools) for Shader Patch's tools. And also that you have preexisting modding knowledge, if you don't know how to create a custom side for a map go and learn how to do that first.
+This tutorial assumes you have already followed the [integration instructions](https://github.com/PrismaticFlower/shaderpatch/wiki/Integrating-Tools) for Shader Patch's tools. And also that you have preexisting modding knowledge, if you don't know how to create a custom side for a map go and learn how to do that first.
 
 So I thought about what would be a neat example of how Shader Patch's materials can let you do things you can't normally do is to use them apply a normal map and specular lighting to cloth. So that's exactly what we're going to. I'm going to use `rep_inf_clonecommander.msh` and it's cloth but you can use any model that has cloth on it.
 
@@ -50,11 +50,11 @@ PremultiplyAlpha: no
 CompressionFormat: BC7
 ```
 
-You can learn more about texture definitions over [here](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Textures) but there are two important things we're doing here. 
+You can learn more about texture definitions over [here](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Textures) but there are two important things we're doing here. 
 
 First because this is a diffuse texture and we're **not** going to use it with Shader Patch's HDR rendering we set `sRGB` to no so that we get "correct" sampling. If we were going to use it with HDR rendering (once again because it is a diffuse texture) we would set it to yes.
 
-Then because we don't have an alpha channel we set `PremultiplyAlpha` to false and we set `CompressionFormat` to "BC1". Patch Textures recieve better compression than Game Textures and have access to more compression formats, see the [documentation](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Textures#compressionformat) for a complete listing.
+Then because we don't have an alpha channel we set `PremultiplyAlpha` to false and we set `CompressionFormat` to "BC1". Patch Textures recieve better compression than Game Textures and have access to more compression formats, see the [documentation](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Textures#compressionformat) for a complete listing.
 
 Now remember the normal map from the top of the post? Download it, put it in `textures/` and make sure it is called `rep_inf_clonecommander_cape_normalmap.png`. Then once again make a new file in `textures/` named `rep_inf_clonecommander_cape_normalmap.png.tex` and put the following in it.
 
@@ -91,11 +91,11 @@ Textures:
    NormalMap: rep_inf_clonecommander_cape_normalmap
 ```
 
-There are a few things to break down here. First we set the `Type`, we're going to be using the [normal_ext](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Material-Type) material type.
+There are a few things to break down here. First we set the `Type`, we're going to be using the [normal_ext](https://github.com/PrismaticFlower/shaderpatch/wiki/normal_ext-Material-Type) material type.
 
-Next we define the `Material` properties, most of these should be self explanatory. And you can check out descriptions of them over [here](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Material-Type#material-properties).
+Next we define the `Material` properties, most of these should be self explanatory. And you can check out descriptions of them over [here](https://github.com/PrismaticFlower/shaderpatch/wiki/normal_ext-Material-Type#material-properties).
 
-`Textures` should also be self explanatory we reference the textures the `Type` needs. As we learn from [here](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Material-Type#texture-properties) we need to specify `DiffuseMap` and `NormalMap` so that is exactly what we do. Note that we leave both the image file extension out and the `.tex` file extension out.
+`Textures` should also be self explanatory we reference the textures the `Type` needs. As we learn from [here](https://github.com/PrismaticFlower/shaderpatch/wiki/normal_ext-Material-Type#texture-properties) we need to specify `DiffuseMap` and `NormalMap` so that is exactly what we do. Note that we leave both the image file extension out and the `.tex` file extension out.
 
 ## Lua Changes
 Finally before we test we just need to edit our map's Lua script to load the Shader Patch version of the lvl when Shader Patch is installed and load the normal lvl when it isn't.

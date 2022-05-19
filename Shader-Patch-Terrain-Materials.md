@@ -107,7 +107,7 @@ The type of bump mapping to use. Parallax options may be unsuitable for terrain 
 
 - `Normal Mapping` - Simple normal mapping.
 - `Parallax Offset Mapping` - Parallax Mapping with Offset Limiting, can give the illusion of greater depth to the image at a fraction of the cost of `Parallax Occlusion Mapping`.
-- `Parallax Occlusion Mapping` - Parallax Occlusion Mapping, see [documentation](https://github.com/SleepKiller/shaderpatch/wiki/normal_ext-Rendertype#parallax-occlusion-mapping) here.
+- `Parallax Occlusion Mapping` - Parallax Occlusion Mapping, see [documentation](https://github.com/PrismaticFlower/shaderpatch/wiki/normal_ext-Rendertype#parallax-occlusion-mapping) here.
 
 Defaults to `Normal Mapping`.
 
@@ -162,7 +162,7 @@ Texture name for albedo map. Only applicable for `pbr`.
 Texture name for metallic roughness map. Only applicable for `pbr`.
 
 ## Terrain Texture Builtins
-The texture assembler for terrain recognizes some of SP's [builtin](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Materials#builtin-textures) textures for materials and will handle them correctly. It also supports some additional ones that regular materials do not.
+The texture assembler for terrain recognizes some of SP's [builtin](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Materials#builtin-textures) textures for materials and will handle them correctly. It also supports some additional ones that regular materials do not.
 
 
 | Name | Description |

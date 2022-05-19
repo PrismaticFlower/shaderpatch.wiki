@@ -48,7 +48,7 @@ Default: 0.0
 ### Texture Properties
 
 #### BaseColorMap
-Base colour map. Should use `BC7` or `BC7_ALPHA` format. (See [here](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) If the texture is being used in a transparent material then `PremultiplyAlpha` should be `true`. `sRGB` should always be `true`.
+Base colour map. Should use `BC7` or `BC7_ALPHA` format. (See [here](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) If the texture is being used in a transparent material then `PremultiplyAlpha` should be `true`. `sRGB` should always be `true`.
 
 #### NormalMap
 Normal map. Should use `BC5` format.

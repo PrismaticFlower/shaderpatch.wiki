@@ -12,7 +12,7 @@ When the camera is outside any region the global color grading parameters from t
 The code backing this is fairly simple but should be fast enough to handle **many** regions without trouble on any modern CPU.
 
 ## Getting Started
-In order to use color grading regions you need to have effects setup and already enabled in your map. If you haven't done that go [do](https://github.com/SleepKiller/shaderpatch/wiki/Shader-Patch-Effects-System#getting-started) it now.
+In order to use color grading regions you need to have effects setup and already enabled in your map. If you haven't done that go [do](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Effects-System#getting-started) it now.
 
 Next the first thing we need to do is mod Zero Editor. While color grading region configs can only be edited ingame from the developer screen we still need a way to easilly associate regions with configs and specify their fade values.
 

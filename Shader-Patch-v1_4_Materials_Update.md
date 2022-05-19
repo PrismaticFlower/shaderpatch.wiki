@@ -28,7 +28,7 @@ Below is a complete listing (minus terrain material stuff, which are internal to
 
 If you'd like to completely update your project to using Material Types there is a new tool included to automate this, named `material_updater`. It uses the same logic that `material_munge` and Shader Patch use to read old materials and after applying the fixes it (unlike them) can save the materials back out.
 
-Although I have tested the tool and it appears to work completely I advise you backup your `.mtrl` files for your project before proceeding. Just so that if something does break you have files you can restore to get stuff working again. If you do encounter issues with the tool feel free to [open an issue](https://github.com/SleepKiller/shaderpatch/issues/new) about it.
+Although I have tested the tool and it appears to work completely I advise you backup your `.mtrl` files for your project before proceeding. Just so that if something does break you have files you can restore to get stuff working again. If you do encounter issues with the tool feel free to [open an issue](https://github.com/PrismaticFlower/shaderpatch/issues/new) about it.
 
 After having backuped your material files you simply have to run the tool. It'll open up a folder picker for you, simply point it towards the folder where you keep your material files and it'll get to work. The folder you select will be searched for `.mtrl` files recursively (so it's folders will be searched and their folders, etc).
 
