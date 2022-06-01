@@ -125,10 +125,36 @@ Type: `float`
 
 The sign of normals of dynamic materials. (Only affects dynamic materials.) Foliage billboards can have their normals incorrectly flipped when used with custom materials, setting this to `-1.0` puts them around the right way. You should only use values of `-1.0` or `1.0` here, although material_munge will take enforce so it isn't something to worry about in practice.
 
+#### UseInteriorMapping
+
+Type: `bool`
+
+When true marks activates [Interior Mapping](#interior-mapping).
+
+
+#### InteriorRoomSize
+
+Type: `vec3`
+
+The size of each room interior room, in texture coordinates. Smaller values make more rooms, larger values make less rooms.
+
+
+#### InteriorRandomizeWalls
+
+Type: `bool`
+
+When enabled will cause the walls (but not the ceiling and floor) of a room to be swapped around at random
+
+#### InteriorRandomnessSeed
+
+Type: `uint`
+
+An unsigned integer that is added to the room index before it is hashed to get the "randomness" for the room. Affects `InteriorRandomizeWalls` and the cube map selection if a cube map array is used for the texture.
+
 
 ### Texture Properties
 
-* `DiffuseMap` - Set the diffuse map, same as the game's normal diffuse texture. Should use `BC7` or `BC7_ALPHA` format. (See [here](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) The alpha channel is never the gloss map, instead it is (if transparency is enabled in the material flags) transparency If the texture is being used in a transparent material then `PremultiplyAlpha` should be `true`. If the material will be used with HDR rendering then `sRGB` should be `true`, otherwise it should be `false`.
+* `DiffuseMap` - Set the diffuse map, same as the game's normal diffuse texture. Should use `BC7` or `BC7_ALPHA` format. (See [here](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) The alpha channel is never the gloss map, instead it is (if transparency is enabled in the material flags) transparency If the texture is being used in a transparent material or Interior Mapping then `PremultiplyAlpha` should be `true`. If the material will be used with HDR rendering then `sRGB` should be `true`, otherwise it should be `false`.
 
 * `NormalMap` - Set the normal map. Unlike `pc_TextureMunge` `sp_texture_munge` can not convert height maps to normal maps so the input must be a normal map already. If `UseSpecularLighting` is true then the format for the texture should be set to `BC7_ALPHA` and the gloss map for the material should be in the alpha channel. If the material is diffuse only then the format should be  `BC5`.
 
@@ -149,6 +175,8 @@ The sign of normals of dynamic materials. (Only affects dynamic materials.) Foli
 
 * `EnvMap` - The environment map. Format Should be `BC7` or `BC6H_UF16`. If the material will be used with HDR rendering then `sRGB` should be set to `yes` if the format is `BC7`.
 
+* `InteriorMap` - The interior map. Format Should be `BC7` (or `BC6H_UF16` if you're using a HDR interior map). If the material will be used with HDR rendering then `sRGB` should be set to `yes` if the format is `BC7`. Can be an array of cube maps created using [texture_array_maker](./texture_array_maker-Tool.md).
+
 ### Dynamic Geoemtry Support
 `IsDynamic` enables a material to be used with dynamic geometry. This is Shader Patch's way of saying it's intended for use with cloth and foliage billboards. Both of which are fully capable of having custom materials applied to them but are not capable of having their tangent vectors generated beforehand at munge time (a requirement for normal mapping). 
 
@@ -157,6 +185,13 @@ The `IsDynamic` materials solve this by generating the tangents at runtime in th
 Each vertex making up a triangle in the geometry must have unique texture coordinates.
 
 Multiple vertices can share the same texture coordinates but they can not be apart of the same face/triangle. Foliage follows this rule and most cloth follows this rule.
+
+### Interior Mapping
+Interior mapping enables using a cube map (or an array of cube maps) to add rooms to a building without drawing extra geometry.
+
+The `InteriorMap` can be created and used the same way as the `EnvMap`. Or [texture_array_maker](./texture_array_maker-Tool.md) can be used to make an array of cube maps.
+
+When using interior mapping the `DiffuseMap` should have the format `BC7_ALPHA` and `PremultiplyAlpha` should be `yes`. The `sRGB` property as always depends on if HDR rendering is being used.
 
 ### Parallax Occlusion Mapping
 Parallax occlusion mapping is a more sophisticated bump mapping method than normal mapping. It uses a height map to offset texture coordinates to give the illusion of depth. It can have some artifacts at sharp height transitions but in general is a very convincing effect, and it is a lot easier to use than tessellation based methods. 
