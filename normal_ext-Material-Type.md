@@ -175,7 +175,7 @@ An unsigned integer that is added to the room index before it is hashed to get t
 
 * `EnvMap` - The environment map. Format Should be `BC7` or `BC6H_UF16`. If the material will be used with HDR rendering then `sRGB` should be set to `yes` if the format is `BC7`.
 
-* `InteriorMap` - The interior map. Format Should be `BC7` (or `BC6H_UF16` if you're using a HDR interior map). If the material will be used with HDR rendering then `sRGB` should be set to `yes` if the format is `BC7`. Can be an array of cube maps created using [texture_array_maker](./texture_array_maker-Tool.md).
+* `InteriorMap` - The interior map. Format Should be `BC7` (or `BC6H_UF16` if you're using a HDR interior map). If the material will be used with HDR rendering then `sRGB` should be set to `yes` if the format is `BC7`. Can be an array of cube maps created using [texture_array_maker](https://github.com/PrismaticFlower/shaderpatch/wiki/texture_array_maker-Tool).
 
 ### Dynamic Geoemtry Support
 `IsDynamic` enables a material to be used with dynamic geometry. This is Shader Patch's way of saying it's intended for use with cloth and foliage billboards. Both of which are fully capable of having custom materials applied to them but are not capable of having their tangent vectors generated beforehand at munge time (a requirement for normal mapping). 
@@ -189,7 +189,7 @@ Multiple vertices can share the same texture coordinates but they can not be apa
 ### Interior Mapping
 Interior mapping enables using a cube map (or an array of cube maps) to add rooms to a building without drawing extra geometry.
 
-The `InteriorMap` can be created and used the same way as the `EnvMap`. Or [texture_array_maker](./texture_array_maker-Tool.md) can be used to make an array of cube maps.
+The `InteriorMap` can be created and used the same way as the `EnvMap`. Or [texture_array_maker](https://github.com/PrismaticFlower/shaderpatch/wiki/texture_array_maker-Tool) can be used to make an array of cube maps.
 
 When using interior mapping the `DiffuseMap` should have the format `BC7_ALPHA` and `PremultiplyAlpha` should be `yes`. The `sRGB` property as always depends on if HDR rendering is being used.
 
