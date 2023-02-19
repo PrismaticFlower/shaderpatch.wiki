@@ -1,4 +1,4 @@
-A material type that let's you tweak your particles in various ways. Currently only available from v1.4.0-preview.1 release. Nothing on this page is final (until the v1.4 RC/stable release), so if you have any ideas for things you'd like added or changed don't hesitate to open an issue about it or get in touch some other way. That said the core functionalty present here likely won't be removed/changed so don't be afraid to start using them.
+A material type that let's you tweak your particles in various ways.
 
 Works the same way as other material type, give the material the name of a stock texture being used by a particle and it'll be used for particles using that texture.
 
