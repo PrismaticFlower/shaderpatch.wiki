@@ -237,7 +237,7 @@ Shader Patch comes with the ability to render the game to floating point render 
 Both these things possible for some **very** bright surfaces to find their way into the scene Shader Patch provides several tonemapping options that can be used to reign everything in for display.
 
 #### Post Processing.Tonemapping.Tonemapper
-Select the tonemapper to use. The options are below. Expirement around and pick the one that is best for your map, although if in doubt ACES is a good simple option used by many modern games.
+Select the tonemapper to use. The options are below. Expirement around and pick the one that is best for your map.
 
 - [John Hable's 2017 Filmic Tonemapper](http://filmicworlds.com/blog/filmic-tonemapping-with-piecewise-power-curves/)
 - ACES Tonemapper
@@ -276,8 +276,26 @@ performance out of the Bloom shaders.
 #### Post Processing.Bloom.Enabled
 Whether or not the Bloom Effect will be used or not.
 
+#### Post Processing.Bloom.Mode
+```
+Added in v1.8
+```
+
+The mode of the bloom effects.
+
+- Blended - The new, simpler bloom effect. The entire image contributes to the bloom and the result is blended with the original image using a blend factor. This mode (in my opinion) is both easier to work with and tends to look nicer.
+- Threshold - Shader Patch's original bloom effects. Only pixels brighter than the threshold will contribute to the bloom. The result will be added over top the original image.
+
+#### Post Processing.Bloom.Blend Factor
+```
+Added in v1.8
+```
+
+The Blend Factor for the Blended bloom mode. `0.0` is the image being unmodified, `1.0` is just the bloom being visible. The default is `0.05`.
+
+
 #### Post Processing.Bloom.Threshold
-The brightness threshold a pixel has to pass in order to contribute to the Bloom.
+The brightness threshold a pixel has to pass in order to contribute to the Bloom when in Threshold mode.
 
 The default value for this is `0.5` and should be good in most cases as this is the 
 treshold used by the game's stock bloom by default. If you have a different 
