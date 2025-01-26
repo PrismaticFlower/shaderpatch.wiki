@@ -34,6 +34,8 @@
     * [Post Processing.Tonemapping.Filmic Heji 2015.Whitepoint](#post-processingtonemappingfilmicheji2015whitepoint)
   * [Post Processing.Bloom](#post-processingbloom)
     * [Post Processing.Bloom.Enabled](#post-processingbloomenabled)
+    * [Post Processing.Bloom.Mode](#post-processingbloommode)
+    * [Post Processing.Bloom.Blend Factor](#post-processingbloomblend-factor)
     * [Post Processing.Bloom.Threshold](#post-processingbloomthreshold)
     * [Post Processing.Bloom.Intensity](#post-processingbloomintensity)
     * [Post Processing.Bloom.Tint](#post-processingbloomtint)
