@@ -14,6 +14,30 @@ Type: `bool`
 
 Enable or disable the use of specular lighting on the material.
 
+#### UseSpecularMap
+
+> Added in v1.9
+
+Type: `bool`
+
+Enable or disable the use of a specular map. It'll be added blended with `SpecularColor` and if `UseTrueGlossMap` is enabled it's alpha channel will be used as the gloss map. See the texture `SpecularMap`.
+
+#### UseTrueGlossMap
+
+> Added in v1.9
+
+Type: `bool`
+
+Enable or disable the use of a true gloss map. When enabled the gloss map will control the Specular Exponent. `0` remains least glossy and `1`/`255` remains most glossy in the map. This can help provide more accurate lighting without having to use the PBR material type. 
+
+#### UseSpecularLightingNormalized
+
+> Added in v1.9
+
+Type: `bool`
+
+Enable or disable the use of "normalized" specular lighting. This can help provide more accurate lighting without having to use the PBR material type and makes lower Specular Exponents much more usable.
+
 #### SpecularColor
 
 Type: `vec3`
