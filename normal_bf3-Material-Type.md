@@ -20,6 +20,14 @@ Type: `float`
 
 Set the specular exponent for the material. The game's default specular exponent is roughly `64.0, so when in doubt use that.
 
+#### UseSpecularMap
+
+> Added in v1.9
+
+Type: `bool`
+
+Enable or disable the use of a specular map. It'll be added blended with `SpecularColor` and replaces the gloss map. See the texture `SpecularMap`.
+
 #### GlossMapWeight
 
 Type: `float`
@@ -101,6 +109,8 @@ Set the color for effect.
 ### Texture Properties
 
 * `DiffuseMap` - Set the diffuse map, same as the game's normal diffuse texture. Should use `BC7` or `BC7_ALPHA` format. (See [here](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) The alpha channel is never the gloss map, instead it is (if transparency is enabled in the material flags) transparency If the texture is being used in a transparent material or Interior Mapping then `PremultiplyAlpha` should be `true`. If the material will be used with HDR rendering then `sRGB` should be `true`, otherwise it should be `false`.
+
+* `SpecularMap` - Set the specular map. Should use `BC7` format. (See [here](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) If the material will be used with HDR rendering then `sRGB` should be `true` but does not strictly need to be, otherwise it should be `false`.
 
 * `NormalMap` - Set the normal map. Unlike `pc_TextureMunge` `sp_texture_munge` can not convert height maps to normal maps so the input must be a normal map already. If `UseSpecularLighting` is true then the format for the texture should be set to `BC7_ALPHA` and the gloss map for the material should be in the alpha channel. If the material is diffuse only then the format should be  `BC5`.
 

@@ -20,7 +20,7 @@ Enable or disable the use of specular lighting on the material.
 
 Type: `bool`
 
-Enable or disable the use of a specular map. It'll be added blended with `SpecularColor` and if `UseTrueGlossMap` is enabled it's alpha channel will be used as the gloss map. See the texture `SpecularMap`.
+Enable or disable the use of a specular map. It'll be added blended with `SpecularColor` and if `UseTrueGlossMap` is enabled it's alpha channel will be used as the gloss map (otherwise the specular map replaces the gloss map). See the texture `SpecularMap`.
 
 #### UseTrueGlossMap
 
