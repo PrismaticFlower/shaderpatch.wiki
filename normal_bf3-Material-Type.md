@@ -22,8 +22,6 @@ Set the specular exponent for the material. The game's default specular exponent
 
 #### UseSpecularMap
 
-> Added in v1.9
-
 Type: `bool`
 
 Enable or disable the use of a specular map. It'll be added blended with `SpecularColor` and replaces the gloss map. See the texture `SpecularMap`.
