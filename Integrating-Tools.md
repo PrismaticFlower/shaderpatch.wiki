@@ -41,5 +41,60 @@ In both cases however the edits are the same and you can find them already done 
 ### Manual Integration 
 TODO: Write manual integration documentation here.
 
+### WorldEdit Integration
+[WorldEdit](github.com/PrismaticFlower/WorldEdit) has a munge runner that doesn't use the `munge_side.bat` and `munge_world.bat`. But it can have custom commands added to it, you can find a config [here](https://gist.github.com/PrismaticFlower/050456817191cc826462e66d673ea66e#file-munge-cfg) that has the commands for munging Shader Patch sides and worlds in it. Take that file and put it in `data_MOD/.WorldEdit`. Note that this will erase your current munge config for WorldEdit.
+
+Alternatively you can add the following custom commands yourself.
+
+#### Side Custom Commands
+
+| Command |
+| ------- |
+| `%TOOLSFL_BIN_PATH%\sp_texture_munge --sourcedir %SOURCE_PATH% --outputdir %OUTPUT_PATH%\..\PC_SP` |
+| `%TOOLSFL_BIN_PATH%\material_munge --sourcedir %SOURCE_PATH% --mungedsourcedir %OUTPUT_PATH% --outputdir %OUTPUT_PATH%\..\PC_SP --descdir %TOOLSFL_BIN_PATH%\rendertype_descriptions` |
+
+#### Side Child Pack Custom Commands
+
+| Command |
+| ------- |
+| `%TOOLSFL_BIN_PATH%\levelpack -inputfile REQ.req -common %COMMON_FILES% -platform %PLATFORM% -sourcedir %SOURCE_PATH% -inputdir %OUTPUT_PATH%\..\PC_SP %OUTPUT_PATH% %PROJECT_PATH%\_BUILD\Sides\Common\munged\PC_SP %PROJECT_PATH%\_BUILD\Sides\Common\munged\PC  -outputdir %OUTPUT_PATH%\..\PC_SP` |
+
+#### Side Pack Custom Commands
+
+| Command |
+| ------- |
+| `%SystemRoot%\System32\cmd.exe /C "if not exist %LVL_OUTPUT_PATH%\SP mkdir %LVL_OUTPUT_PATH%\SP"` |
+| `%TOOLSFL_BIN_PATH%\levelpack -inputfile *.req -common %COMMON_FILES% -platform %PLATFORM% -sourcedir %SOURCE_PATH% -outputdir %LVL_OUTPUT_PATH%\SP -inputdir %OUTPUT_PATH%\..\PC_SP %OUTPUT_PATH% %PROJECT_PATH%\_BUILD\Sides\Common\munged\PC_SP %PROJECT_PATH%\_BUILD\Sides\Common\munged\PC` |
+
+#### World Custom Commands
+
+| Command |
+| ------- |
+| `%TOOLSFL_BIN_PATH%\sp_texture_munge --sourcedir %SOURCE_PATH% --outputdir %OUTPUT_PATH%\..\PC_SP` |
+| `%TOOLSFL_BIN_PATH%\material_munge --sourcedir %SOURCE_PATH% --mungedsourcedir %OUTPUT_PATH% --outputdir %OUTPUT_PATH%\..\PC_SP --descdir %TOOLSFL_BIN_PATH%\rendertype_descriptions` |
+| `%TOOLSFL_BIN_PATH%\spfx_munge --sourcedir %SOURCE_PATH% --outputdir %OUTPUT_PATH%\..\PC_SP` |
+
+#### World Pack Custom Commands
+
+| Command |
+| ------- |
+| `%SystemRoot%\System32\cmd.exe /C "if not exist %LVL_OUTPUT_PATH%\SP mkdir %LVL_OUTPUT_PATH%\SP"` |
+| `%TOOLSFL_BIN_PATH%\levelpack -inputfile *.req -common %COMMON_FILES% -onlyfiles -writefiles %OUTPUT_PATH%\..\PC_SP\SP_MZ.files -platform %PLATFORM% -sourcedir %SOURCE_PATH% -inputdir %OUTPUT_PATH%\..\PC_SP %OUTPUT_PATH% %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC_SP %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC -outputdir %OUTPUT_PATH%\..`
+| `%TOOLSFL_BIN_PATH%\levelpack -inputfile *.mrq -common %COMMON_FILES% %OUTPUT_PATH%\..\PC_SP\SP_MZ.files -platform %PLATFORM% -sourcedir %SOURCE_PATH% -inputdir %OUTPUT_PATH%\..\PC_SP %OUTPUT_PATH% %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC_SP %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC  -outputdir %OUTPUT_PATH%\..\PC_SP` |
+| `%TOOLSFL_BIN_PATH%\levelpack -inputfile *.req -common %COMMON_FILES% -platform %PLATFORM% -sourcedir %SOURCE_PATH% -outputdir %LVL_OUTPUT_PATH%\SP -inputdir %OUTPUT_PATH%\..\PC_SP %OUTPUT_PATH% %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC_SP %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC` |
+
+#### Side Clean Directories
+
+| Directory |
+| --------- |
+| `%BASE_PATH%\..\PC_SP` |
+
+#### World Clean Directories
+
+| Directory |
+| --------- |
+| `%BASE_PATH%\..\PC_SP` |
+
+
 ### End
 Assuming you took one of the above integration steps you're now all setup to start munging custom materials!
