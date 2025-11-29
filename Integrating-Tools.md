@@ -79,7 +79,7 @@ Alternatively you can add the following custom commands yourself.
 | Command |
 | ------- |
 | `%SystemRoot%\System32\cmd.exe /C "if not exist %LVL_OUTPUT_PATH%\SP mkdir %LVL_OUTPUT_PATH%\SP"` |
-| `%TOOLSFL_BIN_PATH%\levelpack -inputfile *.req -common %COMMON_FILES% -onlyfiles -writefiles %OUTPUT_PATH%\..\PC_SP\SP_MZ.files -platform %PLATFORM% -sourcedir %SOURCE_PATH% -inputdir %OUTPUT_PATH%\..\PC_SP %OUTPUT_PATH% %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC_SP %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC -outputdir %OUTPUT_PATH%\..`
+| `%TOOLSFL_BIN_PATH%\levelpack -inputfile *.req -common %COMMON_FILES% -onlyfiles -writefiles %OUTPUT_PATH%\..\PC_SP\SP_MZ.files -platform %PLATFORM% -sourcedir %SOURCE_PATH% -inputdir %OUTPUT_PATH%\..\PC_SP %OUTPUT_PATH% %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC_SP %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC -outputdir %OUTPUT_PATH%\..\PC_SP`
 | `%TOOLSFL_BIN_PATH%\levelpack -inputfile *.mrq -common %COMMON_FILES% %OUTPUT_PATH%\..\PC_SP\SP_MZ.files -platform %PLATFORM% -sourcedir %SOURCE_PATH% -inputdir %OUTPUT_PATH%\..\PC_SP %OUTPUT_PATH% %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC_SP %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC  -outputdir %OUTPUT_PATH%\..\PC_SP` |
 | `%TOOLSFL_BIN_PATH%\levelpack -inputfile *.req -common %COMMON_FILES% -platform %PLATFORM% -sourcedir %SOURCE_PATH% -outputdir %LVL_OUTPUT_PATH%\SP -inputdir %OUTPUT_PATH%\..\PC_SP %OUTPUT_PATH% %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC_SP %PROJECT_PATH%\_BUILD\Worlds\Common\munged\PC` |
 
