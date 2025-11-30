@@ -104,6 +104,30 @@ Type: `vec3`
 
 Set the color for effect.
 
+#### UseParallaxMapping
+
+Type: `bool`
+
+Available From: v1.10
+
+Enable Parallax Mapping for the material.
+
+#### HeightScale
+
+Type: `float`
+
+Available From: v1.10
+
+Height scale for Parallax Mapping effect. Can be negative to flip the meaning of the height map.
+
+#### ParallaxScaleX
+
+Type: `float`
+
+Available From: v1.10
+
+Scale for Parallax Mapping effect along the X/U axis.
+
 ### Texture Properties
 
 * `DiffuseMap` - Set the diffuse map, same as the game's normal diffuse texture. Should use `BC7` or `BC7_ALPHA` format. (See [here](https://github.com/PrismaticFlower/shaderpatch/wiki/Shader-Patch-Textures#compressionformat).) The alpha channel is never the gloss map, instead it is (if transparency is enabled in the material flags) transparency If the texture is being used in a transparent material or Interior Mapping then `PremultiplyAlpha` should be `true`. If the material will be used with HDR rendering then `sRGB` should be `true`, otherwise it should be `false`.
@@ -117,6 +141,8 @@ Set the color for effect.
 * `EmissiveMap` - The emissive map. Format Should be `BC7` or `BC6H_UF16`. If the material will be used with HDR rendering then `sRGB` should be `true` if the format is `BC7`, otherwise it should always be `false`.
 
 * `EnvMap` - The environment map. Format Should be `BC7` or `BC6H_UF16`. If the material will be used with HDR rendering then `sRGB` should be set to `yes` if the format is `BC7`.
+
+* `HeightMap` - The height map for Parallax Mapping. Format Should be `BC4`.
 
 ### Dynamic Geoemtry Support
 See [here](https://github.com/PrismaticFlower/shaderpatch/wiki/normal_ext-Material-Type#dynamic-geoemtry-support).
