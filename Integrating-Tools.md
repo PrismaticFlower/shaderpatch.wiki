@@ -73,6 +73,7 @@ Alternatively you can add the following custom commands yourself.
 | `%TOOLSFL_BIN_PATH%\sp_texture_munge --sourcedir %SOURCE_PATH% --outputdir %OUTPUT_PATH%\..\PC_SP` |
 | `%TOOLSFL_BIN_PATH%\material_munge --sourcedir %SOURCE_PATH% --mungedsourcedir %OUTPUT_PATH% --outputdir %OUTPUT_PATH%\..\PC_SP --descdir %TOOLSFL_BIN_PATH%\rendertype_descriptions` |
 | `%TOOLSFL_BIN_PATH%\spfx_munge --sourcedir %SOURCE_PATH% --outputdir %OUTPUT_PATH%\..\PC_SP` |
+| %TOOLSFL_BIN_PATH%\configmunge -inputfile *.tmpfx -sourcedir %OUTPUT_PATH%\..\PC_SP -outputdir %OUTPUT_PATH%\..\PC_SP -chunkid fx -ext game_envfx -platform PC |
 
 #### World Pack Custom Commands
 
