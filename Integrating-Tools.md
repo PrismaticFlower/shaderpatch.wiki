@@ -5,6 +5,7 @@
    * [Integrating for Worlds](#integrating-for-worlds)
    * [Integrating for Sides](#integrating-for-sides)
    * [Making Clean Work](#making-clean-work)
+   * [WorldEdit Integration](#worldedit-integration)
 
 ## Intro
 Shader Patch comes with a set of tools to support custom material creation. In order to use custom materials in your mod you must integrate these tools into your munge process. 
